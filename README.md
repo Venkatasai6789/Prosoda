@@ -458,6 +458,17 @@ The ESP32 firmware natively serves these endpoints over Wi-Fi SoftAP (with full 
 
 ## Getting Started
 
+### Clone the Repository
+
+Clone the main Aprixia repository (the frontend, backend, firmware, and trained classifier artifacts are included in this repository):
+
+```powershell
+git clone https://github.com/Venkatasai6789/Apraxia.git
+cd Apraxia
+```
+
+The trained classifier, scaler, feature-column list, and pediatric reference baselines are stored in `ml-child-speech-disorder-classification/` as `.joblib` files. The HuBERT backbone (`facebook/hubert-base-ls960`) is downloaded by Hugging Face the first time the ML engine starts; internet access is required for that initial download. Once cached, inference can run offline. The original research corpus and clinical audio are not part of the clone; they are not needed to start the clinical web application.
+
 ### System Prerequisites
 
 - **Python 3.11+** (64-bit)
@@ -485,6 +496,8 @@ python -m pip install --upgrade pip
 pip install -r ml-child-speech-disorder-classification/requirements.txt
 pip install -r backend/requirements.txt
 ```
+
+On macOS or Linux, use `python3` to create the environment and activate it with `source .venv/bin/activate`. Run both dependency installation commands from the repository root. Keep the environment active in the terminal used to start the backend.
 
 ---
 
@@ -523,6 +536,8 @@ npm run dev
   VITE_API_BASE_URL=http://127.0.0.1:8000
   ```
 
+The frontend starts in development mode and talks to the backend at `http://127.0.0.1:8000` by default. For a production bundle, run `npm run build` from `frontend/`; serve the generated `frontend/dist/` directory with a static web server and set `VITE_API_BASE_URL` to the backend URL before building.
+
 ---
 
 ### Step 4: Connect to the ESP32 Hardware Device
@@ -544,6 +559,8 @@ To inspect the research baseline interface:
 cd ml-child-speech-disorder-classification
 streamlit run app.py
 ```
+
+The web platform and backend do not require the original UltraSuite research dataset. The notebooks and Streamlit prototype include research workflows that may require datasets described in `ml-child-speech-disorder-classification/README.md`; obtain and prepare those datasets separately before running those workflows. Do not place identifiable patient audio or records in a public clone.
 
 ---
 

@@ -1,0 +1,1429 @@
+/* Aprixia Clinical Assessment Archive & Management Styles */
+
+.assessments-archive-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 1. Page Header */
+.assessments-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+}
+
+.header-text-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.assessments-title {
+  font-size: 29px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+.assessments-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.btn-new-assessment {
+  height: 40px;
+  padding: 0 18px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-small);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(85, 69, 232, 0.2);
+}
+
+.btn-new-assessment:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-0.5px);
+  box-shadow: 0 3px 8px rgba(85, 69, 232, 0.28);
+}
+
+.btn-new-assessment:active {
+  transform: translateY(0);
+}
+
+/* 2. Assessment Summary Strip */
+.assessments-summary-strip {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.assessment-summary-metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.metric-icon {
+  color: var(--text-muted);
+}
+
+.metric-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.metric-value {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+}
+
+.metric-completed .metric-icon {
+  color: #296D98;
+}
+
+.metric-pending .metric-icon {
+  color: #6E55B8;
+}
+
+.metric-flagged .metric-icon {
+  color: #C84D4D;
+}
+
+.summary-divider {
+  width: 1px;
+  height: 38px;
+  background-color: var(--divider);
+  margin: 0 20px;
+  flex-shrink: 0;
+}
+
+/* 3. Primary Workspace Card */
+.assessments-workspace-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  padding: 22px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.workspace-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.workspace-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.workspace-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+  word-break: break-word;
+}
+
+.records-count-pill {
+  padding: 3px 10px;
+  background-color: #F1F4F9;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 4. Status Navigation Tabs */
+.assessment-status-tabs {
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--divider);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.assessment-status-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.status-tabs-list {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 1px;
+}
+
+.status-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  position: relative;
+  bottom: -1px;
+}
+
+.status-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.status-tab-btn.active {
+  color: var(--text-primary);
+  font-weight: 700;
+  border-bottom-color: var(--primary);
+}
+
+.tab-count-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background-color: #EDF1F7;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.tab-count-badge.badge-active {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* 5. Toolbar: Search & Filters */
+.assessments-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.assessment-search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.assessment-search-input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 32px 0 34px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 12.5px;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.15s ease;
+  text-overflow: ellipsis;
+}
+
+.assessment-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(85, 69, 232, 0.08);
+}
+
+.assessment-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.search-clear-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Filter Dropdowns */
+.assessment-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.select-with-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.select-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.filter-select {
+  height: 38px;
+  padding: 0 24px 0 28px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23748094' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  transition: border-color 0.15s ease;
+}
+
+.filter-select:focus {
+  border-color: var(--primary);
+}
+
+.btn-clear-filters {
+  height: 38px;
+  padding: 0 12px;
+  background: none;
+  border: 1px solid #FCD4D4;
+  background-color: #FFF5F5;
+  color: #C84D4D;
+  border-radius: var(--radius-small);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-clear-filters:hover {
+  background-color: #FDECEC;
+}
+
+/* 6. Assessment Table */
+.assessment-records-container {
+  width: 100%;
+}
+
+.assessment-table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+}
+
+.assessment-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.assessment-data-table thead {
+  background-color: #F8FAFC;
+  border-bottom: 1px solid var(--divider);
+}
+
+.assessment-data-table th {
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.th-patient { width: 17%; }
+.th-ref { width: 17%; }
+.th-age { width: 11%; }
+.th-date { width: 16%; }
+.th-recordings { width: 15%; }
+.th-status { width: 12%; }
+.th-action { width: 12%; text-align: right; }
+
+.assessment-table-row {
+  height: 64px;
+  border-bottom: 1px solid var(--divider);
+  transition: background-color 0.15s ease;
+}
+
+.assessment-table-row:last-child {
+  border-bottom: none;
+}
+
+.assessment-table-row:hover {
+  background-color: #FAFCFE;
+}
+
+.assessment-table-row:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.assessment-table-row td {
+  padding: 10px 14px;
+  vertical-align: middle;
+}
+
+/* Column Specific Cells */
+.patient-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.patient-id-primary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.patient-name-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.reference-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.age-text {
+  font-size: 12.5px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.date-text {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.recordings-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recording-mini-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.wave-bar {
+  width: 2px;
+  background-color: var(--primary);
+  border-radius: 1px;
+  display: inline-block;
+}
+
+.recordings-count-text {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Status Badges */
+.status-badge.flagged {
+  background-color: #FDECEC;
+  color: #C84D4D;
+}
+
+.status-badge.processing {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.status-badge.failed {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+/* Action Cell */
+.table-actions-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+}
+
+.btn-view-assessment {
+  height: 28px;
+  padding: 0 10px;
+  background-color: #F1F4F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-view-assessment:hover {
+  background-color: var(--primary-soft);
+  border-color: #D6D0FA;
+  color: var(--primary);
+}
+
+.menu-container {
+  position: relative;
+}
+
+.btn-more-actions {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btn-more-actions:hover {
+  background-color: #EDF1F7;
+  color: var(--text-primary);
+}
+
+.table-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 180px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 4px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-item {
+  width: 100%;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #F8FAFC;
+}
+
+.dropdown-item.item-danger {
+  color: #C84D4D;
+}
+
+.dropdown-item.item-danger:hover {
+  background-color: #FFF5F5;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--divider);
+  margin: 3px 0;
+}
+
+/* 7. Mobile Record Cards */
+.assessment-mobile-cards-list {
+  display: none;
+}
+
+.assessment-mobile-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.assessment-mobile-card:hover {
+  border-color: #CBD5E1;
+  background-color: #FAFCFE;
+}
+
+.mobile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.mobile-patient-id {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.mobile-child-name {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.mobile-card-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 10px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.detail-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.detail-value {
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.mobile-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* 8. Pagination Bar */
+.assessment-pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagination-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-page-nav {
+  height: 32px;
+  padding: 0 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.btn-page-nav:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.btn-page-nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-numbers-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-page-number {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.btn-page-number:hover:not(.active) {
+  background-color: #F8FAFC;
+  color: var(--text-primary);
+}
+
+.btn-page-number.active {
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  border-color: var(--text-primary);
+}
+
+.page-ellipsis {
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* 9. Empty States & Loading Skeletons */
+.assessment-empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #F1F4F9;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.empty-description {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  max-width: 380px;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.btn-empty-action {
+  height: 34px;
+  padding: 0 14px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-empty-action.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.assessment-loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 12px;
+  background-color: #F8FAFC;
+  border-radius: 8px;
+}
+
+.skeleton-cell {
+  background-color: #E2E8F0;
+  border-radius: 4px;
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 10. Delete Dialog Modal */
+.delete-dialog {
+  max-width: 460px;
+}
+
+.delete-dialog-header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.delete-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #FDECEC;
+  color: #C84D4D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.delete-dialog-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.delete-dialog-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.delete-dialog-notice {
+  background-color: #FFFBEB;
+  border: 1px solid #FEF3C7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 11.5px;
+  color: #92400E;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-dialog-cancel {
+  height: 36px;
+  padding: 0 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.btn-dialog-delete {
+  height: 36px;
+  padding: 0 14px;
+  background-color: #C84D4D;
+  border: none;
+  border-radius: var(--radius-small);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* 11. Assessment Details Page Styles */
+.assessment-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.details-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.details-patient-id {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: #F1F4F9;
+  color: var(--text-primary);
+}
+
+.details-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.details-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.btn-download-dossier {
+  height: 38px;
+  padding: 0 16px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-download-dossier:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.assessment-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.details-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.details-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 14px;
+}
+
+.details-panel-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.details-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.spec-label {
+  color: var(--text-secondary);
+}
+
+.spec-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.clinical-notes-box {
+  background-color: #F8FAFC;
+  border: 1px solid #EDF0F4;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: auto;
+}
+
+.notes-box-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.notes-box-text {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.details-recordings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.details-recording-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: #F8FAFC;
+  border: 1px solid #EDF0F4;
+  border-radius: 8px;
+}
+
+.btn-recording-play {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.recording-details-info {
+  flex: 1;
+}
+
+.recording-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.recording-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.recording-waveform-track {
+  height: 3px;
+  background-color: #E2E8F0;
+  border-radius: 2px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.waveform-progress-bar {
+  height: 100%;
+  background-color: var(--primary);
+  transition: width 0.3s linear;
+}
+
+.audio-technical-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background-color: #FAFCFE;
+  border: 1px solid #EDF0F4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  margin-top: auto;
+}
+
+.tech-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tech-label {
+  color: var(--text-secondary);
+}
+
+.tech-val {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pipeline-readiness-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.readiness-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.readiness-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+}
+
+.readiness-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+.pipeline-disclaimer-box {
+  background-color: #F6F8FE;
+  border: 1px solid #E0E7FF;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 11px;
+  color: #4338CA;
+  line-height: 1.4;
+  margin-top: auto;
+}
+
+.assessment-not-found-card {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.assessment-not-found-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.assessment-not-found-card p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.btn-back-to-archive {
+  height: 36px;
+  padding: 0 16px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-small);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 12. Responsive Breakpoints */
+@media (max-width: 1280px) {
+  .assessment-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .assessments-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 20px;
+    padding: 16px 20px;
+  }
+
+  .summary-divider {
+    display: none;
+  }
+
+  .assessment-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .assessment-search-wrapper {
+    width: 100%;
+  }
+
+  .assessment-filter-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide Desktop Table and Show Mobile Cards */
+  .assessment-table-scroll-wrapper {
+    display: none;
+  }
+
+  .assessment-mobile-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .assessments-page-header {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  .btn-new-assessment {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .assessments-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .metric-label {
+    font-size: 9.5px;
+    letter-spacing: 0.2px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .summary-divider {
+    display: none;
+  }
+
+  .assessments-workspace-card {
+    padding: 14px 12px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .assessment-status-tabs {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .status-tabs-list {
+    width: max-content;
+  }
+
+  .assessment-filter-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .filter-select-group {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .select-with-icon {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .btn-clear-filters {
+    grid-column: span 2;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .assessment-mobile-card {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .assessment-pagination-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .assessment-filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-clear-filters {
+    grid-column: span 1;
+  }
+}

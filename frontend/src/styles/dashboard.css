@@ -1,0 +1,801 @@
+/* Aprixia Clinical Analytics Interface Styles */
+
+/* Canvas & Workspace Layout */
+.app-canvas {
+  min-height: 100vh;
+  background-color: var(--canvas);
+  padding: 16px 16px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .app-canvas {
+    padding: 24px 20px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-canvas {
+    padding: 28px 24px 48px;
+  }
+}
+
+.workspace-surface {
+  width: 100%;
+  max-width: 1360px;
+  background-color: var(--workspace);
+  border-radius: var(--radius-large);
+  border: 1px solid #DCE3EE;
+  box-shadow: 0 4px 24px rgba(24, 38, 64, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 20px 24px 28px;
+}
+
+.dashboard-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .dashboard-content {
+    padding: 24px 32px 36px;
+  }
+}
+
+/* Header & Navigation Bar */
+.top-navigation {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--divider);
+  background-color: var(--workspace);
+}
+
+@media (min-width: 768px) {
+  .top-navigation {
+    padding: 20px 32px 16px;
+  }
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon-symbol {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background-color: #1E2229;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+}
+
+.brand-text span {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-subtle);
+  padding: 3px 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+.nav-desktop-spacer {
+  display: block;
+  width: 180px;
+  pointer-events: none;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: #20232B;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.nav-item.active svg {
+  color: #FFFFFF;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.mobile-menu-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 16px;
+  right: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.mobile-nav-link:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.mobile-nav-link.active {
+  background: #20232B;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav,
+  .nav-desktop-spacer {
+    display: none !important;
+  }
+
+  .mobile-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+}
+
+/* Page Heading Section */
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.page-heading h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.6px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  background: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(85, 69, 232, 0.12);
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 2px 6px rgba(85, 69, 232, 0.2);
+}
+
+/* Compact Clinical Metrics Strip */
+.metrics-strip {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  divide-x: 1px solid var(--divider);
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.metric-cell {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.metric-cell:first-child {
+  border-top-left-radius: var(--radius-medium);
+  border-bottom-left-radius: var(--radius-medium);
+}
+
+.metric-cell:last-child {
+  border-top-right-radius: var(--radius-medium);
+  border-bottom-right-radius: var(--radius-medium);
+}
+
+.metric-cell:hover {
+  background-color: #FAFCFE;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: -0.1px;
+}
+
+.metric-icon {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 768px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-cell:nth-child(2) {
+    border-top-right-radius: var(--radius-medium);
+    border-bottom-right-radius: 0;
+  }
+  .metric-cell:nth-child(3) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: var(--radius-medium);
+    border-top: 1px solid var(--divider);
+  }
+  .metric-cell:nth-child(4) {
+    border-top: 1px solid var(--divider);
+  }
+}
+
+@media (max-width: 440px) {
+  .metrics-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Analytical Panels Grid (Trends & Insights) */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.clinical-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  padding: 20px 22px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.panel-caption {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Screening Trends Panel Controls */
+.trends-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.period-selector {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.period-btn {
+  background: none;
+  border: none;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.period-btn:hover {
+  color: var(--text-primary);
+}
+
+.period-btn.active {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-dot.completed {
+  background-color: var(--chart-blue);
+}
+
+.legend-dot.elevated {
+  background-color: var(--chart-violet);
+}
+
+.chart-container {
+  width: 100%;
+  height: 215px;
+  margin-top: 6px;
+}
+
+/* Assessment Insights Panel */
+.insights-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.15s ease;
+}
+
+.info-icon-btn:hover {
+  color: var(--text-primary);
+}
+
+.insights-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+}
+
+.insight-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.insight-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3B82F6;
+  flex-shrink: 0;
+}
+
+.insight-icon-wrapper.violet {
+  background: #F3EFFE;
+  color: #7C3AED;
+}
+
+.insight-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-value {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+}
+
+.insight-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.insight-divider {
+  height: 1px;
+  background-color: var(--divider);
+}
+
+/* Recent Assessments Table Panel */
+.recent-panel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.view-all-link:hover {
+  color: var(--primary-hover);
+}
+
+.recent-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.recent-table thead tr {
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.recent-table th {
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.recent-table th:first-child {
+  padding-left: 16px;
+}
+
+.recent-table th:last-child {
+  padding-right: 16px;
+}
+
+.recent-table td {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #334155;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+
+.recent-table td:first-child {
+  padding-left: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.recent-table td:last-child {
+  padding-right: 16px;
+}
+
+.recent-table tr:hover td {
+  background-color: #FAFCFE;
+}
+
+/* Refined Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+
+.status-badge.completed {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-badge.pending {
+  background-color: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.status-badge.in-review {
+  background-color: var(--review-bg);
+  color: var(--review-text);
+}
+
+/* Action Icon Buttons */
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: #8E98A8;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+  color: var(--text-primary);
+  background-color: #EEF2F7;
+}
+
+.actions-menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 4px;
+  z-index: 30;
+  min-width: 140px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.menu-item:hover {
+  background-color: #F4F7FB;
+}
+
+/* Mobile Assessment Cards */
+.mobile-assessment-cards {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-assessment-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-canvas {
+    padding: 8px 8px 20px;
+  }
+
+  .workspace-surface {
+    border-radius: var(--radius-medium);
+  }
+
+  .top-navigation {
+    padding: 12px 14px 10px;
+  }
+
+  .dashboard-content {
+    padding: 14px 14px 24px;
+  }
+
+  .page-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .trends-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .recent-table-wrapper {
+    display: none;
+  }
+
+  .mobile-assessment-cards {
+    display: flex;
+  }
+}

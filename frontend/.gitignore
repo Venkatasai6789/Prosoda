@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files & credentials
+.env
+.env.*
+!.env.example
+
+# Playwright & E2E test artifacts (may contain patient/assessment screenshots or traces)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Safeguards against accidental clinical data, DBs, or audio leakage
+*.db
+*.sqlite*
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+*.csv
+*.pem
+*.key
