@@ -52,7 +52,7 @@ export const AssessmentContextSection: React.FC<AssessmentContextSectionProps> =
             </label>
             <span
               className={`char-counter-text ${
-                currentLength >= maxLength ? 'text-amber-600 font-semibold' : 'text-slate-400'
+                currentLength >= maxLength ? 'text-sky-600 font-semibold' : 'text-slate-400'
               }`}
             >
               {currentLength} / {maxLength}

@@ -1,4 +1,4 @@
-/* Aprixia Clinical Assessment Archive & Management Styles */
+/* Prosoda Clinical Assessment Archive & Management Styles */
 
 .assessments-archive-page {
   width: 100%;
@@ -53,13 +53,13 @@
   gap: 7px;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 3px rgba(85, 69, 232, 0.2);
+  box-shadow: 0 1px 3px rgba(46, 150, 232, 0.2);
 }
 
 .btn-new-assessment:hover {
   background-color: var(--primary-hover);
   transform: translateY(-0.5px);
-  box-shadow: 0 3px 8px rgba(85, 69, 232, 0.28);
+  box-shadow: 0 3px 8px rgba(46, 150, 232, 0.28);
 }
 
 .btn-new-assessment:active {
@@ -122,15 +122,15 @@
 }
 
 .metric-completed .metric-icon {
-  color: #296D98;
+  color: #1E6FB8;
 }
 
 .metric-pending .metric-icon {
-  color: #6E55B8;
+  color: #1E6FB8;
 }
 
 .metric-flagged .metric-icon {
-  color: #C84D4D;
+  color: #9E3342;
 }
 
 .summary-divider {
@@ -184,7 +184,7 @@
 
 .records-count-pill {
   padding: 3px 10px;
-  background-color: #F1F4F9;
+  background-color: #F4F8FD;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
@@ -301,7 +301,7 @@
 
 .assessment-search-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(85, 69, 232, 0.08);
+  box-shadow: 0 0 0 3px rgba(46, 150, 232, 0.08);
 }
 
 .assessment-search-input::placeholder {
@@ -381,8 +381,8 @@
   padding: 0 12px;
   background: none;
   border: 1px solid #FCD4D4;
-  background-color: #FFF5F5;
-  color: #C84D4D;
+  background-color: #FBF1F3;
+  color: #9E3342;
   border-radius: var(--radius-small);
   font-size: 11.5px;
   font-weight: 600;
@@ -394,7 +394,7 @@
 }
 
 .btn-clear-filters:hover {
-  background-color: #FDECEC;
+  background-color: #FBF1F3;
 }
 
 /* 6. Assessment Table */
@@ -496,7 +496,7 @@
 
 .date-text {
   font-size: 12px;
-  color: #64748B;
+  color: #5C6F91;
 }
 
 .recordings-cell {
@@ -526,13 +526,13 @@
 
 /* Status Badges */
 .status-badge.flagged {
-  background-color: #FDECEC;
-  color: #C84D4D;
+  background-color: #FBF1F3;
+  color: #9E3342;
 }
 
 .status-badge.processing {
   background-color: #EFF6FF;
-  color: #2563EB;
+  color: #2E96E8;
 }
 
 .status-badge.failed {
@@ -552,7 +552,7 @@
 .btn-view-assessment {
   height: 28px;
   padding: 0 10px;
-  background-color: #F1F4F9;
+  background-color: #F4F8FD;
   border: 1px solid #E2E8F0;
   border-radius: 6px;
   color: var(--text-primary);
@@ -567,7 +567,7 @@
 
 .btn-view-assessment:hover {
   background-color: var(--primary-soft);
-  border-color: #D6D0FA;
+  border-color: #C6E2FA;
   color: var(--primary);
 }
 
@@ -630,11 +630,11 @@
 }
 
 .dropdown-item.item-danger {
-  color: #C84D4D;
+  color: #9E3342;
 }
 
 .dropdown-item.item-danger:hover {
-  background-color: #FFF5F5;
+  background-color: #FBF1F3;
 }
 
 .dropdown-divider {
@@ -824,7 +824,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #F1F4F9;
+  background-color: #F4F8FD;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -913,8 +913,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #FDECEC;
-  color: #C84D4D;
+  background-color: #FBF1F3;
+  color: #9E3342;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -935,7 +935,7 @@
 }
 
 .delete-dialog-notice {
-  background-color: #FFFBEB;
+  background-color: #E7F3FD;
   border: 1px solid #FEF3C7;
   border-radius: 8px;
   padding: 10px 12px;
@@ -943,7 +943,7 @@
   gap: 8px;
   align-items: flex-start;
   font-size: 11.5px;
-  color: #92400E;
+  color: #1E4E8C;
   margin-bottom: 18px;
   line-height: 1.4;
 }
@@ -969,7 +969,7 @@
 .btn-dialog-delete {
   height: 36px;
   padding: 0 14px;
-  background-color: #C84D4D;
+  background-color: #9E3342;
   border: none;
   border-radius: var(--radius-small);
   font-size: 12.5px;
@@ -1000,7 +1000,7 @@
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 6px;
-  background-color: #F1F4F9;
+  background-color: #F4F8FD;
   color: var(--text-primary);
 }
 
@@ -1229,7 +1229,7 @@
 
 .pipeline-disclaimer-box {
   background-color: #F6F8FE;
-  border: 1px solid #E0E7FF;
+  border: 1px solid #DCEFFE;
   border-radius: 8px;
   padding: 10px 12px;
   display: flex;

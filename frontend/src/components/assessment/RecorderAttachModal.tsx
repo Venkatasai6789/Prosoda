@@ -105,7 +105,7 @@ export const RecorderAttachModal: React.FC<RecorderAttachModalProps> = ({
         <div className="modal-header-row">
           <div className="flex items-center gap-2">
             <span className="modal-icon-badge">
-              <Radio size={15} className="text-indigo-600" />
+              <Radio size={15} className="text-sky-600" />
             </span>
             <h3 id="recorder-source-title" className="modal-title">
               Attach from ESP32 Voice Recorder
@@ -129,7 +129,7 @@ export const RecorderAttachModal: React.FC<RecorderAttachModalProps> = ({
 
         {loading ? (
           <div className="py-6 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-            <Loader2 size={16} className="animate-spin text-indigo-600" />
+            <Loader2 size={16} className="animate-spin text-sky-600" />
             <span>Connecting to board and listing files...</span>
           </div>
         ) : recordings.length === 0 ? (

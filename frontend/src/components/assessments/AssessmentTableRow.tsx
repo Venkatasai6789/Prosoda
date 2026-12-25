@@ -51,7 +51,7 @@ export const AssessmentTableRow: React.FC<AssessmentTableRowProps> = ({
       const exportUrl = assessmentApi.getExportCsvUrl(record.id);
       const link = document.createElement('a');
       link.href = exportUrl;
-      link.setAttribute('download', `Aprixia_${record.patientId}_${record.assessmentReference}.csv`);
+      link.setAttribute('download', `Prosoda_${record.patientId}_${record.assessmentReference}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

@@ -52,7 +52,7 @@ export const RecordingSummary: React.FC<RecordingSummaryProps> = ({ recordings }
 
       <div className="summary-col">
         <span className="summary-label">Validation Warnings</span>
-        <strong className={`summary-value ${issueCount > 0 ? 'text-amber-600' : 'text-slate-600'}`}>
+        <strong className={`summary-value ${issueCount > 0 ? 'text-sky-600' : 'text-slate-600'}`}>
           {issueCount.toString().padStart(2, '0')}
         </strong>
       </div>

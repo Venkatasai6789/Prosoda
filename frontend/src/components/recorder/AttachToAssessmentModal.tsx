@@ -89,7 +89,7 @@ export const AttachToAssessmentModal: React.FC<AttachToAssessmentModalProps> = (
         <div className="modal-header-row">
           <div className="flex items-center gap-2">
             <span className="modal-icon-badge">
-              <Paperclip size={15} className="text-indigo-600" />
+              <Paperclip size={15} className="text-sky-600" />
             </span>
             <h3 id="attach-modal-title" className="modal-title">
               Attach Audio to Clinical Assessment
@@ -122,7 +122,7 @@ export const AttachToAssessmentModal: React.FC<AttachToAssessmentModalProps> = (
                 <span>Loading available patient intakes...</span>
               </div>
             ) : assessments.length === 0 ? (
-              <p className="text-xs text-amber-700 bg-amber-50 p-2 rounded">
+              <p className="text-xs text-sky-700 bg-sky-50 p-2 rounded">
                 No active assessments found. Please register an assessment first.
               </p>
             ) : (

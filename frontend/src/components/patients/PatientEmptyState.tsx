@@ -38,7 +38,7 @@ export const PatientEmptyState: React.FC<PatientEmptyStateProps> = ({
 
   return (
     <div className="py-14 text-center" role="status">
-      <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xs border border-indigo-100">
+      <div className="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xs border border-sky-100">
         <Users size={26} />
       </div>
       <h3 className="text-sm font-bold text-slate-900">No Patient Records Found</h3>
@@ -48,7 +48,7 @@ export const PatientEmptyState: React.FC<PatientEmptyStateProps> = ({
       {onRegisterFirst && (
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#5145E8] hover:bg-[#4335CE] text-white text-xs font-bold transition shadow-xs"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1E7AD8] hover:bg-[#1665BA] text-white text-xs font-bold transition shadow-xs"
           onClick={onRegisterFirst}
         >
           <Plus size={15} strokeWidth={2.4} />

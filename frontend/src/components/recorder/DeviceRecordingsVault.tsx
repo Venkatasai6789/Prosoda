@@ -196,7 +196,7 @@ export const DeviceRecordingsVault: React.FC<DeviceRecordingsVaultProps> = ({
                   <td className="td-file">
                     <div className="file-info-cell">
                       <span className="file-type-icon">
-                        <FileAudio size={16} className="text-indigo-600" />
+                        <FileAudio size={16} className="text-sky-600" />
                       </span>
                       {editingFile === item.name ? (
                         <div className="inline-rename-box">

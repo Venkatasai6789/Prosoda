@@ -1,4 +1,4 @@
-/* Aprixia Clinical Analytics Interface Styles */
+/* Prosoda Clinical Analytics Interface Styles */
 
 /* Canvas & Workspace Layout */
 .app-canvas {
@@ -29,9 +29,9 @@
   width: 100%;
   max-width: 1360px;
   background-color: var(--workspace);
-  border-radius: var(--radius-large);
-  border: 1px solid #DCE3EE;
-  box-shadow: 0 4px 24px rgba(24, 38, 64, 0.04);
+  border-radius: 20px;
+  border: 1px solid #DCE7F3;
+  box-shadow: var(--shadow-workspace);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -65,14 +65,14 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 18px 24px 14px;
+  padding: 16px 28px;
   border-bottom: 1px solid var(--divider);
   background-color: var(--workspace);
 }
 
 @media (min-width: 768px) {
   .top-navigation {
-    padding: 20px 32px 16px;
+    padding: 18px 32px;
   }
 }
 
@@ -86,7 +86,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background-color: #1E2229;
+  background-color: #1E7AD8;
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -135,7 +135,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
   font-size: 12.5px;
   font-weight: 500;
@@ -149,10 +149,10 @@
 }
 
 .nav-item.active {
-  background: #20232B;
+  background: linear-gradient(135deg, #1E7AD8 0%, #44A8F8 100%);
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 10px rgba(30, 122, 216, 0.24);
 }
 
 .nav-item.active svg {
@@ -198,7 +198,7 @@
 }
 
 .mobile-nav-link.active {
-  background: #20232B;
+  background: linear-gradient(135deg, #1E7AD8 0%, #44A8F8 100%);
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -254,12 +254,12 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(85, 69, 232, 0.12);
+  box-shadow: 0 1px 2px rgba(46, 150, 232, 0.12);
 }
 
 .primary-button:hover {
   background: var(--primary-hover);
-  box-shadow: 0 2px 6px rgba(85, 69, 232, 0.2);
+  box-shadow: 0 2px 6px rgba(46, 150, 232, 0.2);
 }
 
 /* Compact Clinical Metrics Strip */
@@ -269,7 +269,7 @@
   border-radius: var(--radius-medium);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  divide-x: 1px solid var(--divider);
+  
   margin-bottom: 20px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
@@ -518,8 +518,8 @@
 }
 
 .insight-icon-wrapper.violet {
-  background: #F3EFFE;
-  color: #7C3AED;
+  background: #EBF5FE;
+  color: #2E96E8;
 }
 
 .insight-text {

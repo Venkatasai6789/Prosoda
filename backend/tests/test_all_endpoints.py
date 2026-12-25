@@ -270,7 +270,7 @@ class TestAllAPIEndpoints(unittest.TestCase):
         response = self.client.get(f"/api/v1/assessments/{aid}/export")
         self.assertEqual(response.status_code, 200)
         self.assertIn("text/csv", response.headers.get("content-type", ""))
-        self.assertIn(f"attachment; filename=\"Aprixia_Screening_{aid}.csv\"", response.headers.get("content-disposition", ""))
+        self.assertIn(f"attachment; filename=\"Prosoda_Screening_{aid}.csv\"", response.headers.get("content-disposition", ""))
         self.assertIn("Audio File", response.text)
 
     # =========================================================================

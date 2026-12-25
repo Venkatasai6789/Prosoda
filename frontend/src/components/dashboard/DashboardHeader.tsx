@@ -1,36 +1,36 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { Plus } from 'lucide-react';
+import { assessmentStore } from '../../features/assessments/assessmentStore';
 
-interface DashboardHeaderProps {
-  onNewAssessment?: () => void;
-}
-
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onNewAssessment }) => {
+export const DashboardHeader: React.FC = () => {
   const navigate = useNavigate();
 
-  const handleAction = () => {
-    if (onNewAssessment) {
-      onNewAssessment();
-    } else {
-      navigate('/assessments/new');
-    }
+  const handleNewAssessment = () => {
+    assessmentStore.reset();
+    navigate('/assessments/new');
   };
 
   return (
-    <section className="page-heading">
-      <h1>Clinical Overview</h1>
+    <div className="page-heading">
+      <div>
+        <h1 className="font-display text-[28px] font-extrabold tracking-[-0.03em] text-[#1E293B]">
+          Clinical Overview
+        </h1>
+        <p className="text-[12.5px] text-[#5C6F91] mt-1 font-medium">
+          Pediatric motor-speech screening telemetry, acoustic cohorts, and evaluation status.
+        </p>
+      </div>
 
       <button
         type="button"
-        className="primary-button"
-        onClick={handleAction}
-        aria-label="Create New Assessment"
+        onClick={handleNewAssessment}
+        className="btn-prosoda-primary shrink-0"
       >
         <Plus size={15} strokeWidth={2.4} />
         <span>New Assessment</span>
       </button>
-    </section>
+    </div>
   );
 };
 

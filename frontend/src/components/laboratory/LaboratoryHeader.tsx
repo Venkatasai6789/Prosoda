@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Download,
-  HelpCircle,
-  X,
-  Sliders,
-} from 'lucide-react';
+import { ArrowLeft, Download, HelpCircle, X, Sliders, User, Clock } from 'lucide-react';
 import type { AssessmentDetailResponse } from '../../services/assessmentApi';
 
 interface LaboratoryHeaderProps {
@@ -25,111 +19,100 @@ export const LaboratoryHeader: React.FC<LaboratoryHeaderProps> = ({
 
   return (
     <div className="space-y-3">
-      {/* Breadcrumb & Navigation Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E3E9F1]">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+      {/* Compact Breadcrumb + Actions Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2ECF6]">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#64748B]">
           <Link
             to={`/assessments/${assessment.id}`}
-            className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-[#5145E8] transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#64748B] hover:text-[#1E7AD8] transition-colors no-underline"
           >
             <ArrowLeft size={13} strokeWidth={2.2} />
-            <span>Speech Assessment Report</span>
+            <span>Assessment Report</span>
           </Link>
-          <span className="text-slate-300">/</span>
-          <span className="font-mono text-slate-600 font-medium">
-            {assessment.assessment_reference}
-          </span>
-          <span className="text-slate-300">/</span>
-          <span className="text-slate-900 font-semibold">Audio Analysis Laboratory</span>
+          <span className="text-[#CBDCEE]">/</span>
+          <span className="font-mono text-[#64748B]">{assessment.assessment_reference}</span>
+          <span className="text-[#CBDCEE]">/</span>
+          <span className="text-[#1E293B] font-semibold">Audio Lab</span>
         </div>
 
-        {/* Action Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowHelp(!showHelp)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-[#E3E9F1] hover:bg-slate-50 transition-colors shadow-2xs"
+            className="btn-prosoda-secondary h-[36px] text-[12px]"
           >
-            <HelpCircle size={13} />
-            <span>Laboratory Guide</span>
+            <HelpCircle size={13} className="text-[#1E7AD8]" />
+            <span>Guide</span>
           </button>
 
           {downloadUrl && (
             <a
               href={downloadUrl}
               download={selectedRecordingFilename || 'recording.wav'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EEF0FF] text-[#5145E8] border border-[#D5DDE8] hover:bg-[#E3E7FE] transition-colors shadow-2xs"
+              className="btn-prosoda-primary h-[36px] text-[12px] no-underline"
             >
               <Download size={13} strokeWidth={2.2} />
-              <span>Download Audio</span>
+              <span>Download WAV</span>
             </a>
           )}
         </div>
       </div>
 
-      {/* Laboratory Title & Patient Identity Strip */}
-      <div className="bg-white rounded-xl border border-[#E3E9F1] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      {/* Concise Header Card */}
+      <div className="ingot-card px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs font-bold text-[#5145E8] bg-[#EEF0FF] px-2.5 py-0.5 rounded-md border border-[#D5DDE8]">
-              {assessment.patient_id}
-            </span>
-            <span className="text-xs font-medium text-slate-500">
-              Ref: <strong className="text-slate-800 font-mono">{assessment.assessment_reference}</strong>
-            </span>
-          </div>
-
-          <h1 className="text-xl font-bold text-[#172235] tracking-tight">
+          <h1 className="font-display text-[22px] font-extrabold text-[#1E293B] tracking-[-0.025em]">
             Audio Analysis Laboratory
           </h1>
+          {selectedRecordingFilename && (
+            <p className="text-[11.5px] font-mono text-[#64748B] mt-0.5 truncate max-w-md">
+              {selectedRecordingFilename}
+            </p>
+          )}
+        </div>
 
-          <p className="text-xs text-slate-500 mt-1">
-            Patient: <strong className="text-slate-800">{assessment.child_name || 'Anonymous Child'}</strong> ({formattedAge})
-            {selectedRecordingFilename && (
-              <>
-                {' '}• Active Recording: <strong className="text-slate-800 font-mono">{selectedRecordingFilename}</strong>
-              </>
-            )}
-          </p>
+        <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+          <span className="font-mono font-bold text-[#1E7AD8] bg-[#EDF6FE] px-2.5 py-1 rounded-full border border-[#CBE4FC]">
+            {assessment.patient_id}
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F9FE] border border-[#E2ECF6] text-[#334155] font-medium">
+            <User size={12} className="text-[#4DB3FA]" />
+            {assessment.child_name || 'Anonymous'}
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F9FE] border border-[#E2ECF6] text-[#334155] font-medium tabular-nums">
+            <Clock size={12} className="text-[#4DB3FA]" />
+            {formattedAge}
+          </span>
         </div>
       </div>
 
-      {/* Expandable Laboratory Guide Modal / Card */}
+      {/* Concise Collapsible Guide */}
       {showHelp && (
-        <div className="bg-white border border-[#D5DDE8] rounded-xl p-5 shadow-md relative text-xs text-slate-700 space-y-3">
+        <div className="ingot-card p-4 relative text-[11.5px] text-[#475569] border-[#CBE4FC]">
           <button
             type="button"
             onClick={() => setShowHelp(false)}
-            className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-md"
+            className="absolute top-3 right-3 text-[#8B9BB2] hover:text-[#1E293B] p-1 rounded-md cursor-pointer"
+            aria-label="Close guide"
           >
-            <X size={15} />
+            <X size={14} />
           </button>
-
-          <div className="flex items-center gap-2 text-sm font-bold text-[#172235]">
-            <Sliders size={16} className="text-[#5145E8]" />
-            <span>Interactive Acoustic Inspection Guide</span>
+          <div className="flex items-center gap-2 text-[13px] font-display font-bold text-[#1E293B] mb-2.5">
+            <Sliders size={14} className="text-[#1E7AD8]" />
+            <span>Quick Guide</span>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            <div className="p-3 bg-[#F7F9FC] rounded-lg border border-[#E3E9F1]">
-              <strong className="text-slate-900 block mb-1">1. Synchronized Time Zoom</strong>
-              <p className="text-slate-600 text-[11.5px] leading-relaxed">
-                Click and drag horizontally across any chart (Waveform, Spectrogram, or Pitch) to select a time interval. All three visualizations will instantly zoom to the exact same interval.
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="p-3 bg-[#F4F9FE] rounded-[10px] border border-[#E2ECF6]">
+              <strong className="text-[#1E293B] block mb-0.5">Synced Zoom</strong>
+              Drag horizontally on any plot to zoom all three together.
             </div>
-
-            <div className="p-3 bg-[#F7F9FC] rounded-lg border border-[#E3E9F1]">
-              <strong className="text-slate-900 block mb-1">2. Log-Mel Spectrogram</strong>
-              <p className="text-slate-600 text-[11.5px] leading-relaxed">
-                Displays 64 Mel-frequency spectral bands up to 8,000 Hz. Warmer colors (yellow/green) indicate higher acoustic power, highlighting formant transitions and spectral energy distribution.
-              </p>
+            <div className="p-3 bg-[#F4F9FE] rounded-[10px] border border-[#E2ECF6]">
+              <strong className="text-[#1E293B] block mb-0.5">Mel Spectrogram</strong>
+              64 bands (0–8 kHz) highlighting formant energy.
             </div>
-
-            <div className="p-3 bg-[#F7F9FC] rounded-lg border border-[#E3E9F1]">
-              <strong className="text-slate-900 block mb-1">3. Pitch Contour & Features</strong>
-              <p className="text-slate-600 text-[11.5px] leading-relaxed">
-                Fundamental frequency (F0) tracking via probabilistic YIN (pYIN). Gaps represent unvoiced phonemes or pauses. Inspect Jitter, Shimmer, and HNR in the right panel.
-              </p>
+            <div className="p-3 bg-[#F4F9FE] rounded-[10px] border border-[#E2ECF6]">
+              <strong className="text-[#1E293B] block mb-0.5">Pitch (F0)</strong>
+              pYIN tracking; gaps indicate pauses or unvoiced sound.
             </div>
           </div>
         </div>

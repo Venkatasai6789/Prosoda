@@ -78,7 +78,7 @@ def export_csv_report(assessment_id: str, db: Session = Depends(get_db)):
     if not csv_text:
         raise HTTPException(status_code=404, detail=f"Assessment '{assessment_id}' not found.")
 
-    filename = f"Aprixia_Screening_{assessment_id}.csv"
+    filename = f"Prosoda_Screening_{assessment_id}.csv"
     return Response(
         content=csv_text,
         media_type="text/csv",

@@ -1,4 +1,4 @@
-/* Aprixia Hardware Voice Acquisition Studio & Telemetry Styles */
+/* Prosoda Hardware Voice Acquisition Studio & Telemetry Styles */
 
 .recorder-studio-page {
   width: 100%;
@@ -22,8 +22,8 @@
 /* Toast Banner */
 .recorder-toast-banner {
   padding: 10px 14px;
-  background-color: #ECFDF5;
-  border: 1px solid #A7F3D0;
+  background-color: #ECF5E4;
+  border: 1px solid #C9E4C5;
   border-radius: 8px;
   margin-bottom: 16px;
   display: flex;
@@ -73,15 +73,15 @@
 }
 
 .hardware-capsule.recording {
-  border-color: #C7D2FE;
-  background: #EEF2FF;
+  border-color: #BFE0FA;
+  background: #EBF5FE;
 }
 
 .capsule-icon-box {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #F1F4F9;
+  background: #F4F8FD;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +89,7 @@
 }
 
 .hardware-capsule.recording .capsule-icon-box {
-  background: #E0E7FF;
+  background: #DCEFFE;
 }
 
 .capsule-text-group {
@@ -168,13 +168,13 @@
 }
 
 .telemetry-status-pill.online {
-  background: #ECFDF5;
+  background: #ECF5E4;
   color: #065F46;
 }
 
 .telemetry-status-pill.offline {
   background: #F1F5F9;
-  color: #64748B;
+  color: #5C6F91;
 }
 
 .telemetry-specs-list {
@@ -232,8 +232,8 @@
 }
 
 .btn-open-recorder:hover {
-  background: #EEF2FF;
-  border-color: #C7D2FE;
+  background: #EBF5FE;
+  border-color: #BFE0FA;
 }
 
 /* ==========================================================================
@@ -258,7 +258,7 @@
 }
 
 .kpi-card:hover {
-  border-color: #D4DCE8;
+  border-color: #CDD9E8;
 }
 
 .kpi-header {
@@ -283,9 +283,9 @@
   justify-content: center;
 }
 
-.kpi-icon-container.blue { background: #EFF6FF; color: #2563EB; }
-.kpi-icon-container.purple { background: #F3EFFE; color: #7C3AED; }
-.kpi-icon-container.indigo { background: #EEF2FF; color: #4F46E5; }
+.kpi-icon-container.blue { background: #EFF6FF; color: #2E96E8; }
+.kpi-icon-container.purple { background: #EBF5FE; color: #2E96E8; }
+.kpi-icon-container.indigo { background: #EBF5FE; color: #2E96E8; }
 .kpi-icon-container.slate { background: #F1F5F9; color: #475569; }
 
 .kpi-label {
@@ -302,10 +302,10 @@
   letter-spacing: 0.1px;
 }
 
-.kpi-badge.success { background: #ECFDF5; color: #047857; }
-.kpi-badge.warning { background: #FFFBEB; color: #B45309; }
-.kpi-badge.neutral { background: #F1F4F9; color: #475569; }
-.kpi-badge.info { background: #EFF6FF; color: #1D4ED8; }
+.kpi-badge.success { background: #ECF5E4; color: #167A5F; }
+.kpi-badge.warning { background: #E7F3FD; color: #1E4E8C; }
+.kpi-badge.neutral { background: #F4F8FD; color: #475569; }
+.kpi-badge.info { background: #EFF6FF; color: #1A6DB8; }
 
 .kpi-body {
   display: flex;
@@ -380,7 +380,7 @@
 .flowforge-bar-container {
   width: 100%;
   height: 10px;
-  background: #F1F4F9;
+  background: #F4F8FD;
   border-radius: 999px;
   display: flex;
   overflow: hidden;
@@ -393,11 +393,11 @@
 }
 
 .flowforge-segment.audio {
-  background-color: #5145E8;
+  background-color: #1E7AD8;
 }
 
 .flowforge-segment.system {
-  background-color: #F59E0B;
+  background-color: #2E96E8;
 }
 
 .flowforge-segment.free {
@@ -427,9 +427,9 @@
   border-radius: 50%;
 }
 
-.legend-dot.audio-dot { background-color: #5145E8; }
-.legend-dot.system-dot { background-color: #F59E0B; }
-.legend-dot.free-dot { background-color: #94A3B8; }
+.legend-dot.audio-dot { background-color: #1E7AD8; }
+.legend-dot.system-dot { background-color: #2E96E8; }
+.legend-dot.free-dot { background-color: #7F93B2; }
 
 .flowforge-alert {
   display: flex;
@@ -442,15 +442,15 @@
 }
 
 .flowforge-alert.info {
-  background: #F0FDF4;
+  background: #ECF5E4;
   border: 1px solid #DCFCE7;
   color: #166534;
 }
 
 .flowforge-alert.warning {
-  background: #FFFBEB;
+  background: #E7F3FD;
   border: 1px solid #FEF3C7;
-  color: #92400E;
+  color: #1E4E8C;
 }
 
 /* ==========================================================================
@@ -517,12 +517,12 @@
   color: #FFFFFF;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(85, 69, 232, 0.15);
+  box-shadow: 0 1px 2px rgba(46, 150, 232, 0.15);
 }
 
 .btn-start-record:hover:not(:disabled) {
   background: var(--primary-hover);
-  box-shadow: 0 3px 8px rgba(85, 69, 232, 0.25);
+  box-shadow: 0 3px 8px rgba(46, 150, 232, 0.25);
 }
 
 .btn-start-record:disabled {
@@ -537,7 +537,7 @@
   gap: 7px;
   height: 40px;
   padding: 0 18px;
-  background: #DC2626;
+  background: #9E3342;
   border: none;
   border-radius: 9px;
   font-size: 13px;
@@ -545,11 +545,11 @@
   color: #FFFFFF;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.2);
+  box-shadow: 0 1px 2px rgba(158, 51, 66, 0.2);
 }
 
 .btn-stop-record:hover {
-  background: #B91C1C;
+  background: #842735;
 }
 
 .deck-timer-pill {
@@ -577,14 +577,14 @@
 
 .deck-error-text {
   font-size: 11.5px;
-  color: #DC2626;
+  color: #9E3342;
   font-weight: 500;
   margin-top: 8px;
 }
 
 .waveform-stage {
   height: 74px;
-  background: #FAFBFD;
+  background: #F6FAFE;
   border: 1px solid #E2E8F0;
   border-radius: 10px;
   padding: 8px 14px;
@@ -595,8 +595,8 @@
 }
 
 .waveform-stage.active-capturing {
-  border-color: #C7D2FE;
-  background: #EEF2FF;
+  border-color: #BFE0FA;
+  background: #EBF5FE;
 }
 
 .soundwave-bars {
@@ -610,7 +610,7 @@
 
 .wave-strip {
   width: 3px;
-  background-color: #5145E8;
+  background-color: #1E7AD8;
   border-radius: 2px;
   transition: height 0.12s ease;
 }
@@ -716,7 +716,7 @@
 }
 
 .btn-sync-board:hover {
-  background: #EEF2FF;
+  background: #EBF5FE;
   color: var(--primary);
 }
 
@@ -782,7 +782,7 @@
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: #EEF2FF;
+  background: #EBF5FE;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -840,14 +840,14 @@
   cursor: pointer;
 }
 
-.btn-rename-save { color: #059669; }
-.btn-rename-cancel { color: #DC2626; }
+.btn-rename-save { color: #199473; }
+.btn-rename-cancel { color: #9E3342; }
 
 .spec-badge {
   font-size: 11px;
   font-weight: 500;
   color: #475569;
-  background: #F1F4F9;
+  background: #F4F8FD;
   padding: 2px 7px;
   border-radius: 5px;
 }
@@ -886,15 +886,15 @@
 }
 
 .btn-playback-toggle:hover {
-  background: #EEF2FF;
+  background: #EBF5FE;
   color: var(--primary);
-  border-color: #C7D2FE;
+  border-color: #BFE0FA;
 }
 
 .btn-playback-toggle.playing {
-  background: #5145E8;
+  background: linear-gradient(135deg, #1E7AD8 0%, #44A8F8 100%);
   color: #FFFFFF;
-  border-color: #5145E8;
+  border-color: #1E293B;
 }
 
 .action-buttons-group {
@@ -909,8 +909,8 @@
   gap: 4px;
   height: 28px;
   padding: 0 10px;
-  background: #EEF2FF;
-  border: 1px solid #C7D2FE;
+  background: #EBF5FE;
+  border: 1px solid #BFE0FA;
   border-radius: 6px;
   font-size: 11.5px;
   font-weight: 600;
@@ -986,11 +986,11 @@
 }
 
 .vault-menu-item.text-danger {
-  color: #DC2626;
+  color: #9E3342;
 }
 
 .vault-menu-item.text-danger:hover {
-  background-color: #FEF2F2;
+  background-color: #FBF1F3;
 }
 
 .menu-divider {
@@ -1002,7 +1002,7 @@
 .vault-empty-state {
   padding: 36px 16px;
   text-align: center;
-  background: #FAFBFD;
+  background: #F6FAFE;
   border: 1px dashed #E2E8F0;
   border-radius: 8px;
   display: flex;
@@ -1038,14 +1038,14 @@
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #EEF2FF;
+  background: #EBF5FE;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .modal-icon-badge.danger {
-  background: #FEF2F2;
+  background: #FBF1F3;
 }
 
 .modal-close-btn {
@@ -1133,8 +1133,8 @@
   gap: 7px;
   width: 100%;
   height: 36px;
-  background: #FAFBFD;
-  border: 1px solid #D4DCE8;
+  background: #F6FAFE;
+  border: 1px solid #CDD9E8;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
@@ -1145,8 +1145,8 @@
 }
 
 .btn-attach-from-recorder:hover {
-  background: #EEF2FF;
-  border-color: #C7D2FE;
+  background: #EBF5FE;
+  border-color: #BFE0FA;
   color: var(--primary);
 }
 
@@ -1221,8 +1221,8 @@
 .already-added-tag {
   font-size: 10px;
   font-weight: 600;
-  color: #047857;
-  background: #ECFDF5;
+  color: #167A5F;
+  background: #ECF5E4;
   padding: 2px 6px;
   border-radius: 4px;
 }

@@ -12,7 +12,7 @@ export const Card: React.FC<CardProps> = ({
   padding = true,
 }) => {
   return (
-    <div className={`panel ${padding ? '' : 'p-0'} ${className}`}>
+    <div className={`ingot-card ${padding ? 'p-5' : 'p-0'} ${className}`}>
       {children}
     </div>
   );

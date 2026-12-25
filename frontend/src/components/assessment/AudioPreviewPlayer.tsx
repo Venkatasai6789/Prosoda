@@ -70,7 +70,7 @@ export const AudioPreviewPlayer: React.FC<AudioPreviewPlayerProps> = ({
         <button
           type="button"
           onClick={togglePlay}
-          className="p-1.5 rounded-full bg-indigo-50 text-[#5545E8] hover:bg-indigo-100"
+          className="p-1.5 rounded-full bg-sky-50 text-[#1E293B] hover:bg-sky-100"
           aria-label={isPlaying ? 'Pause preview' : 'Play preview'}
         >
           {isPlaying ? <Pause size={14} /> : <Play size={14} className="translate-x-0.5" />}

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Info } from 'lucide-react';
 import RadarComparisonPanel from './RadarComparisonPanel';
 
 interface AcousticProfileSectionProps {
@@ -11,39 +10,43 @@ interface AcousticProfileSectionProps {
 export const AcousticProfileSection: React.FC<AcousticProfileSectionProps> = ({
   dimensions,
   tdBaselines,
-  patientLabel = 'Evaluated Patient',
+  patientLabel = 'Patient',
 }) => {
   const dimKeys = Object.keys(tdBaselines);
 
   if (dimKeys.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-[#E3E9F1] p-6 text-center text-xs text-slate-500">
-        Acoustic profile unavailable because the required measurements could not be calculated.
+      <div className="ingot-card p-6 text-center text-[12px] text-[#64748B]">
+        Acoustic profile unavailable.
       </div>
     );
   }
 
   return (
     <div className="space-y-3.5">
-      {/* 5.1 Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h3 className="text-base font-bold text-[#172235]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h3 className="font-display text-[17px] font-bold text-[#1E293B] tracking-[-0.02em]">
             Multi-Dimensional Acoustic Profile
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Comparison of the evaluated child's acoustic characteristics against typically developing reference norms.
-          </p>
+          <span className="text-[11.5px] text-[#8B9BB2]">
+            Absolute Z-score deviation (|Z|)
+          </span>
         </div>
 
-        {/* Informative Tooltip Note */}
-        <div className="flex items-center gap-1.5 text-[11px] text-slate-500 bg-[#F7F9FC] border border-[#E3E9F1] px-2.5 py-1 rounded-md shrink-0">
-          <Info size={12} className="text-[#5145E8]" />
-          <span>Values represent mean absolute Z-score deviations (|Z|). Center = normative (0σ).</span>
+        {/* Single shared legend — zero duplicate clutter across cards */}
+        <div className="flex items-center gap-4 text-[11.5px] font-medium text-[#64748B] bg-white border border-[#E2ECF6] px-3 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5">
+            <i className="w-2.5 h-2 rounded-[2px] bg-[#1E7AD8] inline-block" />
+            <span className="text-[#1E293B] font-semibold">Patient</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <i className="w-3 border-t-2 border-dotted border-[#8BB3D6] inline-block" />
+            <span>TD Reference</span>
+          </span>
         </div>
       </div>
 
-      {/* 5.2 Desktop & Responsive Grid (3 panels desktop, 2 tablet, 1 mobile) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {dimKeys.map((dim) => (
           <RadarComparisonPanel

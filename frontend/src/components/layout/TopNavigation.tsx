@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -10,6 +10,7 @@ import {
   Mic,
 } from 'lucide-react';
 import HardwareStatusCapsule from './HardwareStatusCapsule';
+import ProsodaLogo from '../ui/ProsodaLogo';
 
 interface NavItem {
   label: string;
@@ -50,34 +51,12 @@ export const TopNavigation: React.FC = () => {
 
   return (
     <header className="top-navigation">
-      {/* Brand area: Minimalist acoustic soundmark + Aprixia typography */}
-      <div className="brand-area">
-        <div className="brand-icon-symbol" aria-hidden="true">
-          {/* Stylized speech acoustic bar glyph */}
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          >
-            <path d="M5 10v4" />
-            <path d="M9 6v12" />
-            <path d="M13 3v18" />
-            <path d="M17 7v10" />
-            <path d="M21 11v2" />
-          </svg>
-        </div>
+      {/* Left Brand Lockup: Prosoda Concept C Squircle Mark + Wordmark */}
+      <Link to="/" className="brand-area no-underline focus:outline-none">
+        <ProsodaLogo size={36} subtitle="Clinical Speech Screening" />
+      </Link>
 
-        <div className="brand-text">
-          <h2>Aprixia</h2>
-          <span>Childhood Apraxia Screening</span>
-        </div>
-      </div>
-
-      {/* Center Navigation: Swiss-inspired pill navigation */}
+      {/* Center Horizontal Pill Navigation Bar (Navy active pill on ice mist track) */}
       <nav className="desktop-nav" aria-label="Main Navigation">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -86,23 +65,21 @@ export const TopNavigation: React.FC = () => {
               key={item.path}
               to={item.path}
               end={item.path === '/'}
-              className={({ isActive }) =>
-                `nav-item ${isActive ? 'active' : ''}`
-              }
+              className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             >
-              <Icon size={14} strokeWidth={1.8} />
+              <Icon size={14} strokeWidth={1.9} />
               <span>{item.label}</span>
             </NavLink>
           );
         })}
       </nav>
 
-      {/* Right Hardware Telemetry: Sleek non-bubble status capsule */}
+      {/* Right Hardware Telemetry Capsule */}
       <div className="nav-desktop-right">
         <HardwareStatusCapsule />
       </div>
 
-      {/* Mobile Menu Toggle Button */}
+      {/* Mobile Menu Toggle */}
       <button
         type="button"
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -112,7 +89,7 @@ export const TopNavigation: React.FC = () => {
         {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
 
-      {/* Mobile Dropdown Panel */}
+      {/* Mobile Navigation Dropdown */}
       {mobileMenuOpen && (
         <div className="mobile-menu-dropdown">
           {navItems.map((item) => {
@@ -123,11 +100,9 @@ export const TopNavigation: React.FC = () => {
                 to={item.path}
                 end={item.path === '/'}
                 onClick={() => setMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `mobile-nav-link ${isActive ? 'active' : ''}`
-                }
+                className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
               >
-                <Icon size={16} strokeWidth={1.8} />
+                <Icon size={16} strokeWidth={1.9} />
                 <span>{item.label}</span>
               </NavLink>
             );

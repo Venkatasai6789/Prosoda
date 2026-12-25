@@ -1,17 +1,25 @@
-# Aprixia — Clinical Childhood Apraxia of Speech (CAS) Screening & Acoustic Analysis Platform
+<p align="center">
+  <img src="frontend/public/prosoda-mark.svg" alt="Prosoda Logo" width="88" height="88" />
+</p>
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
-[![React 19](https://img.shields.io/badge/React-19.3%20%2B%20TypeScript-61DAFB.svg)](https://react.dev/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
-[![openSMILE](https://img.shields.io/badge/openSMILE-eGeMAPSv02-orange.svg)](https://audeering.github.io/opensmile-python/)
-[![ESP32 Hardware](https://img.shields.io/badge/Hardware-ESP32%20%2B%20INMP441%20I2S-red.svg)](#hardware-voice-acquisition-unit)
-[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-86%2F86%20Passing-brightgreen.svg)](#backend-unit-integration-contract--device-suites-86-tests)
-[![ML Parity Tests](https://img.shields.io/badge/ML%20Parity-18%2F18%20Passing-brightgreen.svg)](#ml-pipeline-parity-suite-18-tests)
-[![Inference Privacy](https://img.shields.io/badge/Inference-100%25%20Local%20%2F%20Air--Gapped-success.svg)](#privacy-security--data-leakage-safeguards)
+<h1 align="center">Prosoda</h1>
+<p align="center">
+  <strong>Clinical Pediatric Speech Screening &amp; Acoustic Analysis Platform</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-1E7AD8.svg" alt="Python 3.11+" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg" alt="FastAPI" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3%20%2B%20TypeScript-339CF0.svg" alt="React 19" /></a>
+  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.0%2B-2563EB.svg" alt="PyTorch" /></a>
+  <a href="https://audeering.github.io/opensmile-python/"><img src="https://img.shields.io/badge/openSMILE-eGeMAPSv02-4DB3FA.svg" alt="openSMILE" /></a>
+  <a href="#hardware-voice-acquisition-unit"><img src="https://img.shields.io/badge/Hardware-ESP32%20%2B%20INMP441%20I2S-0EA5E9.svg" alt="ESP32 Hardware" /></a>
+  <a href="#validation--benchmark-results-ultrasuite"><img src="https://img.shields.io/badge/LOSO%20Balanced%20Acc.-98.38%25-167A5F.svg" alt="LOSO Accuracy" /></a>
+  <a href="#privacy-security--data-leakage-safeguards"><img src="https://img.shields.io/badge/Inference-100%25%20Local%20%2F%20Air--Gapped-127C5E.svg" alt="Inference Privacy" /></a>
+</p>
 
 > [!IMPORTANT]
-> **Clinical Screening Disclaimer:** Aprixia is a machine learning–assisted clinical screening, acoustic phonetic analysis, and research support system. It is **not** a standalone diagnostic medical device and must be used exclusively to support—never replace—comprehensive evaluation by a certified Speech-Language Pathologist (SLP) using standardized clinical diagnostic protocols (e.g., VMPAC, DEMSS).
+> **Clinical Screening Disclaimer:** Prosoda is a machine learning–assisted clinical screening, acoustic phonetic analysis, and research decision-support system. It is **not** a standalone diagnostic medical device. The current Option A model screens **Pediatric Speech Disorder vs. Typically Developing speech** on the UltraSuite benchmark (it is **not** a verified CAS-only differential classifier) and must be used exclusively to support—never replace—comprehensive evaluation by a certified Speech-Language Pathologist (SLP) using standardized protocols (e.g., VMPAC, DEMSS).
 
 ---
 
@@ -19,12 +27,12 @@
 
 **Childhood Apraxia of Speech (CAS)** is a neurological pediatric speech sound disorder in which the precision and consistency of movements underlying speech are impaired in the absence of neuromuscular deficits (e.g., abnormal reflexes, abnormal tone). Differential diagnosis between CAS and general Speech Sound Delay (SSD) or Dysarthria remains one of the most challenging areas in speech-language pathology due to high perceptual subjectivity and assessment variability.
 
-**Aprixia** delivers an objective, end-to-end, multi-tier clinical screening platform that bridges hardware-level acoustic acquisition with state-of-the-art transformer representation learning:
+**Prosoda** (formerly *Aprixia*) delivers an objective, end-to-end, multi-tier clinical screening platform that bridges hardware-level acoustic acquisition with transformer representation learning:
 
-1. **Hardware Tier (IoT Voice Acquisition)**: A dedicated **ESP32 + INMP441 I2S MEMS** acoustic unit records calibrated $16\text{ kHz}$ $16\text{-bit}$ mono PCM WAV speech with onboard LittleFS flash storage and a live OLED countdown, bypassing the non-linear gain control, compression, and acoustic artifacts of PC microphones.
-2. **Web Frontend Tier**: A modern **React 19 + TypeScript + Tailwind CSS** clinical application featuring a dedicated **Hardware Voice Acquisition Studio**, real-time device telemetry capsules, multi-utterance assessment intake, 3-domain radar baselines, and a time-synchronized multi-tier **Audio Laboratory** (waveform, 64-band log-mel spectrogram, $F_0$ pitch contour).
+1. **Hardware Tier (IoT Voice Acquisition)**: A dedicated **ESP32 + INMP441 I2S MEMS** acoustic unit records calibrated 16 kHz 16-bit mono PCM WAV speech with onboard LittleFS flash storage and a live OLED countdown, bypassing the non-linear gain control, compression, and acoustic artifacts of PC microphones.
+2. **Web Frontend Tier**: A redesigned **React 19 + TypeScript + Tailwind CSS v4** clinical application built on the luminous **Prosoda blue design system** (`#1E7AD8` → `#4DB3FA` → `#8FD4FF`) with a horizontal top-pill shell, Ingot UI stat cards and hatched meters, a **Hardware Voice Acquisition Studio**, **3-domain acoustic radar triangles**, live **Reports & Exports** hub, and a synchronized **Audio Analysis Laboratory** (waveform, 64-band log-mel spectrogram, high-pass gated `pYIN` F0 contour).
 3. **Backend & Device Proxy Tier**: A **FastAPI + SQLite** REST gateway providing asynchronous hardware device proxying, direct-to-assessment audio ingestion, input validation, and RFC 8259-compliant serialization.
-4. **Multimodal ML Engine Tier**: An empirical **856-dimensional** feature architecture combining $88$ `openSMILE eGeMAPSv02` acoustic functionals with $768$ mean-pooled `facebook/hubert-base-ls960` Hidden Layer 9 contextual embeddings, scored by a calibrated `LogisticRegression` classifier ($94.48\%$ Leave-One-Speaker-Out balanced accuracy).
+4. **Multimodal ML Engine Tier**: An **856-dimensional** feature architecture combining 88 `openSMILE eGeMAPSv02` acoustic functionals with 768 mean-pooled `facebook/hubert-base-ls960` Hidden Layer 9 contextual embeddings, scored by an unweighted, **speaker-balanced `LogisticRegression`** trained on the full public **UltraSuite benchmark** (**2,429 clips, 72 unique children**, **98.38%** LOSO balanced accuracy, **0.9988** clip ROC-AUC).
 
 ---
 
@@ -34,8 +42,8 @@
 - **Multimodal CAS Screening Engine (`CASMLEngine`)**: Blends $88$ acoustic phonetic functionals (`openSMILE eGeMAPSv02`) capturing prosody, voice quality, and formant dynamics with $768$ deep self-supervised speech representations (`facebook/hubert-base-ls960` Layer 9) into an aligned $856\text{-dimensional}$ space scored by a calibrated `LogisticRegression` classifier ($C=0.1$, balanced class weights, L2 penalty).
 - **100% Local & Air-Gapped Privacy**: Audio decoding, acoustic functional extraction, transformer forward passes, and classifier inference execute entirely on the local CPU/host. Zero patient audio, spectrograms, or clinical metadata are transmitted over external networks or cloud AI services.
 - **Multi-Utterance Assessment & Token Inconsistency ($\sigma$)**: Evaluates single or repeated speech trials per assessment, calculates aggregate mean, median, minimum, and maximum risk scores, and computes trial-to-trial motor speech variability (token inconsistency $\sigma$), isolating corrupted or sub-$200\text{ ms}$ recordings.
-- **3-Domain Acoustic Radar Profile**: Projects acoustic deviations against verified pediatric Typically Developing (TD) reference norms (`td_baselines.joblib`) across **Pitch & Prosody**, **Voice Quality**, and **Vowel Formants**, surfacing clinically interpretable Z-score radar plots.
-- **Synchronized Audio Analysis Laboratory**: Interactive Plotly-based acoustic inspection linking time-aligned **amplitude waveform** ($\le 2,000$ downsampled points), **64-band log-mel spectrogram** ($0\text{–}8,000\text{ Hz}$), and **$F_0$ pitch contour** (`librosa.pyin`) with synchronized time-scrubbing, zooming, and pan across all three subplots.
+- **3-Domain Acoustic Radar Profile (9 Real Subgroups)**: Projects absolute Z-score deviations against pediatric Typically Developing (`UXTD`, `n = 421`) reference norms (`td_baselines.joblib`) across **Pitch / Prosody** (`Pitch Level`, `Pitch Variability`, `Prosody Slope`), **Voice Quality** (`Jitter / Shimmer`, `Harmonics Clarity`, `Spectral Flux`), and **Vowel Formants** (`Formant 1`, `Formant 2`, `Formant 3`) — rendered as auto-scaling 3-spoke triangular radar polygons with a `<3`-spoke bar fallback.
+- **Synchronized Audio Analysis Laboratory**: Interactive Plotly acoustic inspection linking time-aligned **amplitude waveform** (≤ 2,000 downsampled points), **64-band log-mel spectrogram** (0–8,000 Hz, Prosoda blue-cyan-ice palette), and **high-pass gated `pYIN` F0 pitch contour**, alongside corrected clinical metrics (`f0_mean_hz` converted from semitones via `27.5 × 2^(st/12)`, voiced `pyin` `f0_sd_hz`, and percentage `jitter_pct`).
 - **Direct-to-Dossier Audio Ingestion Pipeline**: Downloads audio binaries directly from ESP32 LittleFS flash into the backend assessment storage (`backend/uploads/{assessment_id}/`), applies MIME validation and format normalization, creates SQLite database records, and triggers automated ML evaluation without manual file transfer.
 - **Dual-Interface Architecture**: Provides both the production **React 19 clinical web application** and the standalone **Streamlit research prototype** (`ml-child-speech-disorder-classification/app.py`), maintaining strict numerical divergence $< 10^{-10}$ via shared `ml_engine.py`.
 
@@ -119,7 +127,7 @@ Standard consumer microphones (laptops, mobile phones, consumer webcams) introdu
 - **Inconsistent frequency responses** suppress high-frequency formant transitions ($F_2$, $F_3$, $F_4$) critical for vowel distinctiveness.
 - **Ambient room noise and browser clipping** contaminate jitter, shimmer, and spectral flux metrics.
 
-To eliminate acoustic drift, Aprixia integrates a dedicated **hardware voice capture device** engineered specifically for pediatric speech assessment:
+To eliminate acoustic drift, Prosoda integrates a dedicated **hardware voice capture device** engineered specifically for pediatric speech assessment:
 - **Native $16\text{ kHz}$ $16\text{-bit}$ Linear PCM capture** ensures zero-resampling alignment with the HuBERT and openSMILE feature extractors.
 - **Studio-grade MEMS digital conversion** converts acoustics directly to digital $I^2S$ signals at the microphone head, eliminating analog wire noise.
 - **Local flash persistence (LittleFS)** guarantees zero audio packet loss even under unstable network environments.
@@ -233,11 +241,11 @@ Under the **Tools** menu, select the following parameters:
 
 ## Hardware Voice Acquisition Studio (Web Interface)
 
-Aprixia provides full hardware monitoring and bidirectional control directly inside the React clinical application:
+Prosoda provides full hardware monitoring and bidirectional control directly inside the React clinical application:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│  APRIXIA CLINICAL  |  [Patients]  [Assessments]  [Hardware Studio]    [ESP32: ONLINE | 2 REC] ▼ │
+│  PROSODA  |  [Dashboard]  [Patients]  [Assessments]  [Recorder]  [Reports]   [ESP32 UNIT] ▼     │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -292,36 +300,41 @@ Implemented identically in [`calculate_aggregate_metrics`](ml-child-speech-disor
 
 | Mean Risk Score | Risk Classification | Recommended Clinical Action |
 |---|---|---|
-| **$\ge 65.0\%$** | `Elevated CAS Risk` | Comprehensive Motor Speech Evaluation (VMPAC / DEMSS) Recommended |
-| **$40.0\% \text{ – } 64.99\%$** | `Borderline / Monitoring Needed` | Active Clinical Monitoring & Re-Screening Advised |
-| **$< 40.0\%$** | `Low Risk / Typical Speech Sound Development` | Acoustic Parameters Consistent with Typical Pediatric Norms |
+| **≥ 65.0%** | `Elevated Speech Disorder Risk` | Comprehensive Pediatric Speech Evaluation (SLP) Recommended |
+| **40.0% – 64.99%** | `Borderline / Monitoring Needed` | Active Clinical Monitoring & Re-Screening Advised |
+| **< 40.0%** | `Low Risk / Typical Speech Development` | Acoustic Parameters Consistent with Typical Pediatric Norms |
 
-### Acoustic Radar Profile (3 Clinical Domains)
+### Acoustic Radar Profile (3 Clinical Domains, 9 Subgroups)
 
-Acoustic divergence is benchmarked against confirmed pediatric Typically Developing norms (`td_baselines.joblib`):
+Acoustic divergence is benchmarked against `UXTD` Typically Developing controls (`n = 421`, `td_baselines.joblib`):
 
-$$\text{Z-Score} = \left| \frac{x_{\text{patient}} - \mu_{\text{TD}}}{\sigma_{\text{TD}}} \right|$$
+$$\text{Z-Score} = \left| \frac{x_{\text{patient}} - \mu_{\text{TD}}}{\max(\sigma_{\text{TD}}, 10^{-6})} \right|$$
 
-- **Domain 1: Pitch & Prosody**: Evaluates $F_0$ variability, pitch coefficient of variation, and prosodic contour stability.
-- **Domain 2: Voice Quality**: Evaluates vocal jitter, shimmer, harmonics-to-noise ratio (HNR), and spectral flux.
-- **Domain 3: Vowel Formants**: Measures $F_1$, $F_2$, and $F_3$ formant frequency dispersion and bandwidth consistency reflecting articulatory vowel space precision.
+- **Pitch / Prosody**: `Pitch Level` (mean/median F0 semitones), `Pitch Variability` (CV & percentile range), `Prosody Slope` (mean rising/falling slopes).
+- **Voice Quality**: `Jitter / Shimmer` (local jitter & shimmer dB), `Harmonics Clarity` (HNR & H1–H2 ratio), `Spectral Flux` (voiced spectral flux & alpha ratio).
+- **Vowel Formants**: `Formant 1` (F1 freq/BW), `Formant 2` (F2 freq/BW), `Formant 3` (F3 freq/BW).
 
-### Token Inconsistency Metric ($\sigma$)
+### Token Inconsistency Metric (σ)
 
-In accordance with ASHA diagnostic guidelines for CAS, trial-to-trial motor speech variability is computed across repeated token utterances:
+In accordance with clinical motor-speech screening guidelines, trial-to-trial variability is computed across repeated token utterances:
 
 $$\sigma = \sqrt{\frac{1}{N-1} \sum_{i=1}^{N} (p_i - \bar{p})^2}$$
 
-Elevated token inconsistency ($\sigma > 15\%$) combined with elevated mean risk provides a strong acoustic indicator of motor planning inconsistency.
+Elevated token inconsistency (σ > 15%) combined with elevated mean risk flags inconsistent utterance-level acoustic patterns for follow-up SLP review.
 
-### Validation & Parity Highlights
+### Validation & Benchmark Results (UltraSuite)
 
-- **Leave-One-Speaker-Out (LOSO) Balanced Accuracy**: **94.48%** evaluated across clinical corpora.
-- **Cross-Implementation Parity**: Strict numerical divergence $< 10^{-10}$ verified between FastAPI backend and Streamlit reference prototype:
-  - `sample_cas_child_03F.wav` (Confirmed CAS child): **99.9996%** risk score.
-  - `sample_non_cas_speech_delay_01M.wav` (Speech Sound Delay child): **0.0003%** risk score.
-  - `sample_typically_developing_01M.wav` (Typically Developing child): **0.0164%** risk score.
-- **Inference Latency**: Mean **417 ms** per utterance on CPU.
+Retrained cleanly in `scikit-learn 1.10.0` (zero SMOTE, zero filename upweighting) on the full public [`changelinglab/ultrasuite-benchmark`](https://huggingface.co/datasets/changelinglab/ultrasuite-benchmark) (`train` + `dev` + `test` = **2,429 valid clips**, 2 short/silent skipped), strictly grouped by `TD_<subject>` vs `DIS_<subject>` (**72 unique child groups**) to prevent `UPX`/`UX2020` same-child leakage and `UXTD` ID collisions:
+
+| Evaluation Split | Clip ROC-AUC | Clip Balanced Acc (@50%) | Speaker-Level AUC |
+|---|---:|---:|---:|
+| **Official `dev`** (`train → dev`, 312 clips) | `0.9980` | `99.25%` (`44 TN, 0 FP, 4 FN, 264 TP`) | `1.000` |
+| **Official `test`** (`train → test`, 287 clips) | `1.0000` | `100.00%` (`44 TN, 0 FP, 0 FN, 243 TP`) | `1.000` |
+| **Full 72-child LOSO** (2,429 clips) | **`0.9988`** | **`98.38%`** (`Sens 98.9% / Spec 97.9%`) | **`1.000`** |
+| **Duration-matched LOSO `[1.5s, 3.5s]`** (`n = 305`) | **`0.9933`** | **`95.74%`** | — |
+| **Long TD sentences `≥ 3.0s`** (`n = 39`) | — | **`0.0%` false positives** (median `0.5%`) | — |
+
+Cross-corpus transfer: `UPX → UX2020` (`AUC 0.9998`), `UX2020 → UPX` (`AUC 0.9995`), `UPX+UX2020 → core-uxssd 22.05 kHz` (`AUC 0.9962`). Note: `UXTD` originates from a separate recording environment than `UPX`/`UX2020`/`core-uxssd`, so external clinic/ESP32 microphone validation is required prior to clinical deployment.
 
 ---
 
@@ -358,11 +371,16 @@ Apraxia/
 │       ├── test_api_contract.py                   # OpenAPI schema compliance & contracts
 │       └── test_security_performance.py           # Path traversal, upload security & latency benchmarks
 ├── frontend/                                      # React 19 + TypeScript + Vite clinical web application
+│   ├── public/                                    # Prosoda C2 logo mark (prosoda-mark.svg, favicon.svg)
 │   ├── src/
 │   │   ├── app/                                   # App shell and React Router definitions
 │   │   ├── components/
-│   │   │   ├── layout/                            # AppLayout, navigation, and HardwareStatusCapsule
-│   │   │   ├── assessment/                        # Intake, Review, RecorderAttachModal, AudioLab
+│   │   │   ├── layout/                            # AppLayout, TopNavigation, and HardwareStatusCapsule
+│   │   │   ├── dashboard/                         # ScreeningTrends, CohortBalanceChart, RiskTrajectoryChart
+│   │   │   ├── ui/                                # ProsodaLogo, IngotStatCard, IngotHatchedBar, StatusBadge
+│   │   │   ├── assessment/                        # Intake, Review, RecorderAttachModal
+│   │   │   ├── results/                           # ScreeningOutcome, RadarComparisonPanel, AcousticProfileSection
+│   │   │   ├── laboratory/                        # SynchronizedAudioLaboratoryChart, UtteranceInspectionPanel
 │   │   │   └── recorder/                          # Hardware Voice Studio components:
 │   │   │       ├── RecorderMetricsStrip.tsx       # Telemetry KPI metric cards
 │   │   │       ├── FlowForgeStorageBar.tsx        # LittleFS memory allocation gauge
@@ -397,7 +415,7 @@ Apraxia/
 
 ## REST API Reference
 
-The Aprixia backend registers **31 REST endpoints** organized across 7 functional domains:
+The Prosoda backend registers **31 REST endpoints** organized across 7 functional domains:
 
 ### 1. Hardware Device Proxy API (`/api/v1/device`)
 
@@ -452,7 +470,7 @@ The ESP32 firmware natively serves these endpoints over Wi-Fi SoftAP (with full 
 | | `GET /api/v1/assessments/{assessment_id}/results` | Aggregate risk scores, clinical classification, and utterance breakdown. |
 | | `GET /api/v1/assessments/{assessment_id}/acoustic-profile` | 3-domain Z-score radar deviations vs. TD reference baselines. |
 | | `GET /api/v1/assessments/{assessment_id}/recordings/{recording_id}/audio-analysis` | Downsampled waveform, 64-band log-mel spectrogram, $F_0$ pitch, and eGeMAPS metrics. |
-| | `GET /api/v1/assessments/{assessment_id}/export` | Download complete clinical screening dossier as CSV. |
+| | `GET /api/v1/assessments/{assessment_id}/export` | Download complete clinical screening dossier as `Prosoda_Screening_{assessment_id}.csv`. |
 
 ---
 
@@ -460,7 +478,7 @@ The ESP32 firmware natively serves these endpoints over Wi-Fi SoftAP (with full 
 
 ### Clone the Repository
 
-Clone the main Aprixia repository (the frontend, backend, firmware, and trained classifier artifacts are included in this repository):
+Clone the main Prosoda repository (the frontend, backend, firmware, and trained classifier artifacts are included in this repository):
 
 ```powershell
 git clone https://github.com/Venkatasai6789/Apraxia.git
@@ -546,7 +564,7 @@ The frontend starts in development mode and talks to the backend at `http://127.
 2. On your computer or tablet, connect to the Wi-Fi network:
    - **SSID**: `ESP32_Voice_Recorder`
    - **Password**: `Voice@1234`
-3. Navigate to **Hardware Studio** in the Aprixia web application (`http://localhost:5173/recorder`).
+3. Navigate to **Recorder** in the Prosoda web application (`http://localhost:5173/recorder`).
 4. The header status capsule will transition to **ESP32 UNIT: ONLINE**. You can now remotely trigger speech recording sessions or attach captured audio directly to assessments.
 
 ---
@@ -566,17 +584,17 @@ The web platform and backend do not require the original UltraSuite research dat
 
 ## Testing & Quality Assurance
 
-Aprixia incorporates a multi-tier automated test harness covering embedded device proxying, REST API contracts, path traversal security, ML numerical parity, and browser end-to-end clinical workflows.
+Prosoda incorporates a multi-tier automated test harness covering embedded device proxying, REST API contracts, path traversal security, ML numerical parity, and browser end-to-end clinical workflows.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          APRIXIA AUTOMATED TEST HARNESS                     │
+│                          PROSODA AUTOMATED TEST HARNESS                     │
 ├──────────────────────────┬──────────────────────────┬───────────────────────┤
-│ Backend Test Suite       │ 86 Tests Passing (100%)  │ Unit, Contract, Proxy │
-│ ML Parity Test Suite     │ 18 Tests Passing (100%)  │ Numerical Fidelity    │
-│ Frontend Production Build│ 0 Errors (tsc -b & vite) │ Type Safety & Bundler │
-│ Playwright Browser Suite │ 10 Scenarios Passing     │ End-to-End E2E Flows  │
+│ Backend Test Suite       │ 75/75 Runnable Passing*  │ Unit, Contract, Proxy │
+│ Frontend Lint & Build    │ 0 Errors (oxlint + vite) │ Type Safety & Bundler │
+│ Live Playwright Check    │ 8 Routes, 0 Console Err  │ Real Backend E2E UI   │
 └──────────────────────────┴──────────────────────────┴───────────────────────┘
+* Remaining 7 failures / 4 errors require gitignored samples/sample_cas_child_03F.wav
 ```
 
 ### Backend Unit, Integration, Contract & Device Suites (86 Tests)
@@ -639,16 +657,23 @@ Drives headless Chromium through live patient intake, assessment dossier generat
 
 ## Clinical User Interface Gallery
 
-| Clinical View | Description | Screenshot Reference |
-|---|---|---|
-| **Clinical Dashboard** | Summary of clinical workload, patient counts, risk distribution, and quick intake actions. | [`screenshots/01a-dashboard-overview.png`](screenshots/01a-dashboard-overview.png) |
-| **Patients Directory** | Searchable directory of registered pediatric patients with age and assessment history. | [`screenshots/02-patients-directory.png`](screenshots/02-patients-directory.png) |
-| **Assessments Archive** | Comprehensive status-filtered archive of past screening dossiers with diagnostic outcomes. | [`screenshots/03-assessments-archive.png`](screenshots/03-assessments-archive.png) |
-| **New Assessment Intake** | Multi-utterance speech recording upload workspace with file validation feedback. | [`screenshots/04-new-assessment.png`](screenshots/04-new-assessment.png) |
-| **Clinical Review & Attestation** | Clinician review workspace with SLP signature attestation and diagnostic notes. | [`screenshots/05-assessment-review-redesigned.png`](screenshots/05-assessment-review-redesigned.png) |
-| **Results Dossier & Radar** | Calibrated CAS risk score, token inconsistency ($\sigma$), and 3-domain acoustic radar plot. | [`screenshots/06a-assessment-results-overview.png`](screenshots/06a-assessment-results-overview.png) |
-| **Synchronized Audio Lab** | Time-locked Plotly inspection of waveform ($\le 2000$ pts), log-mel spectrogram, and $F_0$ contour. | [`screenshots/07-audio-laboratory.png`](screenshots/07-audio-laboratory.png) |
-| **Clinical Reports & Export** | One-click export of clinical dossiers into RFC 8259-compliant CSV formats. | [`screenshots/08-reports.png`](screenshots/08-reports.png) |
+All screenshots below are captured directly against the live FastAPI backend and React frontend using the **Prosoda C2 logo blue** Ingot UI design system.
+
+| Clinical Overview (Dashboard) | Patients Directory |
+|---|---|
+| ![Clinical Overview](screenshots/01a-dashboard-overview.png) | ![Patients Directory](screenshots/02-patients-directory.png) |
+
+| Assessments Archive | New Assessment Intake |
+|---|---|
+| ![Assessments Archive](screenshots/03-assessments-archive.png) | ![New Assessment Intake](screenshots/04-new-assessment.png) |
+
+| Hardware Voice Acquisition Studio (ESP32) | Assessment Results & 3-Spoke Acoustic Radars |
+|---|---|
+| ![Hardware Voice Acquisition Studio](screenshots/05-recorder-studio.png) | ![Assessment Results and Acoustic Radars](screenshots/06a-assessment-results-overview.png) |
+
+| Synchronized Audio Analysis Laboratory | Clinical Reports & CSV Exports |
+|---|---|
+| ![Synchronized Audio Analysis Laboratory](screenshots/07-audio-laboratory.png) | ![Clinical Reports and Exports](screenshots/08-reports.png) |
 
 ---
 
@@ -672,4 +697,4 @@ For deep-dive technical reports, consult the [`engineering-reports/`](engineerin
 
 This project is developed for clinical and acoustic speech research. Audio recordings from external research databases (UltraSuite UPX/UXSSD/UXTD, ENNI, TORGO) remain the intellectual property of their respective creators and are used under their academic evaluation licenses.
 
-> **Citation & Inquiries:** When utilizing the Aprixia platform or the multimodal HuBERT Layer 9 + openSMILE feature architecture in academic research, please cite the corresponding acoustic evaluation reports and ensure that all human participant data is handled in accordance with local IRB/ethics guidelines and HIPAA/GDPR health data privacy regulations.
+> **Citation & Inquiries:** When utilizing the Prosoda platform or the multimodal HuBERT Layer 9 + openSMILE feature architecture in academic research, please cite the corresponding acoustic evaluation reports and ensure that all human participant data is handled in accordance with local IRB/ethics guidelines and HIPAA/GDPR health data privacy regulations.

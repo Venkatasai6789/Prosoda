@@ -155,7 +155,11 @@ export const RecordingConsoleDeck: React.FC<RecordingConsoleDeckProps> = ({
               ))}
             </div>
             <span className="visualizer-status">
-              {isRecording ? 'Transducer active: Speak now into INMP441 microphone' : 'Hardware ready for speech intake'}
+              {!isConnected
+                ? 'Device offline — connect to ESP32 unit to record'
+                : isRecording
+                ? 'Transducer active: Speak now into INMP441 microphone'
+                : 'Hardware ready for speech intake'}
             </span>
           </div>
         </div>

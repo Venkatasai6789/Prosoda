@@ -1,95 +1,86 @@
 import React, { useState } from 'react';
-import { Activity, BarChart2, Info } from 'lucide-react';
+import { MoreVertical } from 'lucide-react';
 import type { AssessmentSummaryStats } from '../../services/assessmentApi';
+import IngotHatchedBar from '../ui/IngotHatchedBar';
 
 interface AssessmentInsightsProps {
   stats?: AssessmentSummaryStats;
 }
 
 export const AssessmentInsights: React.FC<AssessmentInsightsProps> = ({ stats }) => {
-  const [showTooltip, setShowTooltip] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
   const total = stats?.total ?? 0;
   const completed = stats?.completed ?? 0;
+  const pending = stats?.pending ?? 0;
   const flagged = stats?.flagged ?? 0;
 
-  const hasData = total > 0;
-  const completionPercentage = hasData ? Math.round((completed / total) * 100) : 0;
-  const flaggedPercentage = hasData ? Math.round((flagged / total) * 100) : 0;
+  const pct = (val: number) => (total > 0 ? Math.round((val / total) * 100) : 0);
 
   return (
-    <div className="insights-panel flex flex-col justify-between h-full">
-      {/* Header */}
-      <div className="panel-header">
-        <div className="panel-title-group">
-          <h3 className="panel-title">Assessment Insights</h3>
-          <p className="panel-caption">Operational efficiency & risk detection</p>
+    <div className="flex flex-col justify-between h-full">
+      {/* Header styled verbatim after Ingot "Gross Volume" card */}
+      <div className="flex items-start justify-between gap-2 mb-1">
+        <div>
+          <h3 className="font-display text-[15.5px] font-bold text-[#1E293B] tracking-[-0.02em]">
+            Assessment Volume
+          </h3>
+          <div className="flex items-baseline gap-2 mt-1.5">
+            <span className="font-display text-[28px] font-bold text-[#1E293B] tracking-[-0.03em] tabular-nums leading-none">
+              {total}
+            </span>
+            <span className="text-[12px] font-medium text-[#5C6F91]">
+              {total > 0 ? `${pct(completed)}% completed` : 'total dossiers'}
+            </span>
+          </div>
         </div>
 
         <div className="relative">
           <button
             type="button"
-            className="info-icon-btn"
-            onClick={() => setShowTooltip(!showTooltip)}
-            onMouseEnter={() => setShowTooltip(true)}
-            onMouseLeave={() => setShowTooltip(false)}
-            aria-label="Information about assessment insights"
+            className="w-8 h-8 rounded-[9px] border border-[#E2EAF4] bg-[#FAFDFE] text-[#7F93B2] hover:text-[#1E293B] hover:bg-[#F4F8FD] flex items-center justify-center transition-colors cursor-pointer"
+            onClick={() => setShowInfo(!showInfo)}
+            aria-label="Assessment volume methodology"
           >
-            <Info size={15} strokeWidth={1.8} />
+            <MoreVertical size={14} strokeWidth={1.9} />
           </button>
 
-          {showTooltip && (
-            <div className="absolute right-0 top-full mt-2 w-60 p-2.5 bg-slate-900 text-white text-[11px] rounded-lg shadow-xl z-30 leading-relaxed pointer-events-none">
-              Live operational metrics derived directly from registered assessments and acoustic screening outcomes.
+          {showInfo && (
+            <div className="absolute right-0 top-full mt-2 w-60 p-3 bg-[#1E7AD8] text-white text-[11px] rounded-[11px] shadow-[0_12px_28px_rgba(27,39,77,0.22)] z-30 leading-relaxed">
+              Live clinical throughput derived directly from SQLite assessment dossiers and screening classification outcomes.
             </div>
           )}
         </div>
       </div>
 
-      {/* Two Insights blocks */}
-      <div className="insights-content">
-        {/* Insight 1 */}
-        <div className="insight-item">
-          <div className="insight-icon-wrapper" aria-hidden="true">
-            <Activity size={17} strokeWidth={2.2} />
-          </div>
+      {/* Three signature Ingot hatched horizontal progress bars (Mind Bridge Blue ramp) */}
+      <div className="flex flex-col gap-4 mt-4">
+        <IngotHatchedBar
+          label="Completed Screenings"
+          valueLabel={`${completed} (${pct(completed)}%)`}
+          percentage={pct(completed)}
+          tone="navy"
+          height={20}
+        />
 
-          <div className="insight-text">
-            <span className="insight-value">
-              {hasData ? `${completionPercentage}%` : '—'}
-            </span>
-            <span className="insight-label">
-              {hasData
-                ? `Screenings completed (${completed} of ${total})`
-                : 'No screenings registered yet'}
-            </span>
-          </div>
-        </div>
+        <IngotHatchedBar
+          label="Flagged Follow-Up"
+          valueLabel={`${flagged} (${pct(flagged)}%)`}
+          percentage={pct(flagged)}
+          tone="cerulean"
+          height={20}
+        />
 
-        {/* Thin Divider */}
-        <div className="insight-divider" />
-
-        {/* Insight 2 */}
-        <div className="insight-item">
-          <div className="insight-icon-wrapper violet" aria-hidden="true">
-            <BarChart2 size={17} strokeWidth={2.2} />
-          </div>
-
-          <div className="insight-text">
-            <span className="insight-value">
-              {hasData ? `${flaggedPercentage}%` : '—'}
-            </span>
-            <span className="insight-label">
-              {hasData
-                ? `Flagged for clinical review (${flagged} of ${total})`
-                : 'No clinical risk flags detected'}
-            </span>
-          </div>
-        </div>
+        <IngotHatchedBar
+          label="Pending Review"
+          valueLabel={`${pending} (${pct(pending)}%)`}
+          percentage={pct(pending)}
+          tone="sky"
+          height={20}
+        />
       </div>
     </div>
   );
 };
 
 export default AssessmentInsights;
-

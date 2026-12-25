@@ -87,7 +87,7 @@ export const AssessmentDetails: React.FC = () => {
   if (isLoading) {
     return (
       <main className="dashboard-page max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-col items-center justify-center min-h-[50vh]">
-        <div className="w-8 h-8 border-3 border-[#5145E8] border-t-transparent rounded-full animate-spin mb-3.5" />
+        <div className="w-8 h-8 border-3 border-[#1E7AD8] border-t-transparent rounded-full animate-spin mb-3.5" />
         <span className="text-xs font-semibold text-slate-600 tracking-wide">
           Loading Clinical Assessment Report...
         </span>
@@ -109,8 +109,8 @@ export const AssessmentDetails: React.FC = () => {
           </button>
         </div>
 
-        <div className="p-8 max-w-lg mx-auto text-center bg-white rounded-xl border border-[#E3E9F1] shadow-xs mt-6">
-          <div className="w-10 h-10 rounded-full bg-[#FEF2F2] border border-[#FCA5A5] flex items-center justify-center mx-auto text-[#C94E57] mb-3">
+        <div className="p-8 max-w-lg mx-auto text-center bg-white rounded-xl border border-[#E2EAF4] shadow-xs mt-6">
+          <div className="w-10 h-10 rounded-full bg-[#FBF1F3] border border-[#FCA5A5] flex items-center justify-center mx-auto text-[#9E3342] mb-3">
             <AlertCircle size={20} />
           </div>
           <h3 className="text-base font-bold text-slate-900 mb-1.5">
@@ -130,7 +130,7 @@ export const AssessmentDetails: React.FC = () => {
             </button>
             <button
               type="button"
-              className="px-3.5 py-1.5 rounded-lg bg-[#5145E8] hover:bg-[#4335CE] text-white text-xs font-semibold transition"
+              className="px-3.5 py-1.5 rounded-lg bg-[#1E7AD8] hover:bg-[#1665BA] text-white text-xs font-semibold transition"
               onClick={() => navigate('/assessments')}
             >
               Back to Archive

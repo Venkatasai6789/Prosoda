@@ -122,7 +122,7 @@ export const AssessmentTable: React.FC<AssessmentTableProps> = ({
             </div>
 
             <div className="delete-dialog-notice">
-              <AlertCircle size={15} className="text-amber-600 shrink-0" />
+              <AlertCircle size={15} className="text-sky-600 shrink-0" />
               <p>
                 This action unlinks all uploaded audio files and removes the staged screening reference from this workspace.
               </p>

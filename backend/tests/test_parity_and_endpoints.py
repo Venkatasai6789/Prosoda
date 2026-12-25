@@ -201,7 +201,7 @@ class TestModelParityAndEndpoints(unittest.TestCase):
         self.assertEqual(res_results.status_code, 200)
         result_payload = res_results.json()
         self.assertGreater(result_payload["mean_score"], 90.0)
-        self.assertEqual(result_payload["risk_label"], "Elevated CAS Risk")
+        self.assertEqual(result_payload["risk_label"], "Elevated Speech Disorder Risk")
         self.assertEqual(result_payload["utterances_evaluated"], 1)
 
         # 5. Query Acoustic Radar Profile

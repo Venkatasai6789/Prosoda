@@ -88,9 +88,9 @@ export const AudioRecordingItem: React.FC<AudioRecordingItemProps> = ({
           aria-label={isPlaying ? `Pause ${recording.fileName}` : `Play ${recording.fileName}`}
         >
           {isPlaying ? (
-            <Pause size={14} className="fill-current text-[#5545E8]" />
+            <Pause size={14} className="fill-current text-[#1E293B]" />
           ) : (
-            <Play size={14} className="fill-current text-[#5545E8] translate-x-0.5" />
+            <Play size={14} className="fill-current text-[#1E293B] translate-x-0.5" />
           )}
         </button>
 

@@ -53,7 +53,7 @@ export const SpeechRecordingWorkspace: React.FC<SpeechRecordingWorkspaceProps> =
           onClick={() => setShowRecorderModal(true)}
           className="btn-attach-from-recorder"
         >
-          <Radio size={14} className="text-indigo-600" />
+          <Radio size={14} className="text-sky-600" />
           <span>Attach from ESP32 Recorder Session</span>
         </button>
 

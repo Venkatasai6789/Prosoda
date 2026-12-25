@@ -163,14 +163,16 @@ class CASMLEngine:
         Computes absolute Z-score deviations from the Typically Developing (TD) reference group.
         Matches exact calculation: child_z_abs = ((child_ege_df - td_mean) / td_std).abs()
         """
-        child_z_abs = ((child_ege_df - self.td_mean) / self.td_std).abs()
+        td_std_safe = self.td_std.clip(lower=1e-6)
+        child_z_abs = ((child_ege_df - self.td_mean) / td_std_safe).abs()
         test_profiles = {}
         for dim, subgroups in self.clean_dimensions.items():
             subgroup_scores = {}
             for subgroup, features in subgroups.items():
                 avail = [f for f in features if f in child_z_abs.columns]
                 if avail:
-                    subgroup_scores[subgroup] = float(child_z_abs[avail].mean(axis=1).values[0])
+                    val = float(child_z_abs[avail].mean(axis=1).values[0])
+                    subgroup_scores[subgroup] = val if np.isfinite(val) else 0.0
             test_profiles[dim] = subgroup_scores
         return test_profiles
 
@@ -201,21 +203,31 @@ class CASMLEngine:
         # Convert 2D numpy array to list of lists for JSON serialization
         mel_matrix = [[float(v) for v in row] for row in mel_spec_db]
 
-        # 3. Compute Pitch Contour (F0) using librosa pyin
+        # 3. Compute Pitch Contour (F0) using librosa pyin on high-passed speech (eliminates 60 Hz room rumble lock)
         f0_times = []
         f0_values = []
+        f0_voiced_hz = np.array([], dtype=np.float64)
         try:
+            audio_hp_for_f0 = signal.sosfilt(SOS_HP_80HZ, audio_sig)
             f0, voiced_flag, _ = librosa.pyin(
-                audio_sig, fmin=60, fmax=500, sr=sr, frame_length=1024
+                audio_hp_for_f0, fmin=80, fmax=550, sr=sr, frame_length=1024
             )
             f0_t = librosa.times_like(f0, sr=sr)
+            # Filter out silent frames where RMS energy is negligible
+            frame_rms = librosa.feature.rms(y=audio_hp_for_f0, frame_length=1024, hop_length=256)[0]
+            min_len = min(len(f0), len(frame_rms))
+            f0_clean = f0[:min_len].copy()
+            f0_t = f0_t[:min_len]
+            energy_thresh = max(1e-4, float(np.max(frame_rms)) * 0.08)
+            f0_clean[frame_rms[:min_len] < energy_thresh] = np.nan
+            f0_voiced_hz = f0_clean[np.isfinite(f0_clean)]
             # Step downsample pitch contour to match time density
-            pitch_step = max(1, int(np.ceil(len(f0) / 1000.0)))
+            pitch_step = max(1, int(np.ceil(len(f0_clean) / 1000.0)))
             f0_times = [float(t) for t in f0_t[::pitch_step]]
             # Replace NaNs with None for JSON-safe representation
             f0_values = [
                 float(val) if not np.isnan(val) and val is not None else None
-                for val in f0[::pitch_step]
+                for val in f0_clean[::pitch_step]
             ]
         except Exception:
             # Fallback if pyin encounters zero energy
@@ -229,14 +241,31 @@ class CASMLEngine:
             def get_col(col_name: str, decimals: int = 2) -> Optional[float]:
                 if col_name in ege_df.columns:
                     val = ege_df[col_name].values[0]
-                    if not np.isnan(val):
+                    if val is not None and np.isfinite(val):
                         return round(float(val), decimals)
                 return None
 
+            # Convert eGeMAPSv02 F0 semitones above 27.5 Hz into true Hz (f = 27.5 * 2^(st/12))
+            f0_st_mean = get_col("F0semitoneFrom27.5Hz_sma3nz_amean", 4)
+            f0_mean_hz = round(float(27.5 * (2.0 ** (f0_st_mean / 12.0))), 1) if (f0_st_mean is not None and f0_st_mean > 0) else None
+            # True F0 standard deviation in Hz from voiced pyin contour (openSMILE stddevNorm is a dimensionless CV)
+            f0_sd_hz: Optional[float] = None
+            if f0_voiced_hz.size >= 2:
+                f0_sd_hz = round(float(np.std(f0_voiced_hz)), 1)
+            elif f0_mean_hz is not None:
+                f0_st_cv = get_col("F0semitoneFrom27.5Hz_sma3nz_stddevNorm", 4)
+                if f0_st_cv is not None and f0_st_mean is not None:
+                    st_sd = f0_st_cv * f0_st_mean
+                    f0_sd_hz = round(float(f0_mean_hz * (np.log(2.0) / 12.0) * st_sd), 1)
+
+            # openSMILE jitterLocal_sma3nz_amean is a ratio (0.015 = 1.50%), convert to percentage
+            jitter_ratio = get_col("jitterLocal_sma3nz_amean", 6)
+            jitter_pct = round(jitter_ratio * 100.0, 2) if jitter_ratio is not None else None
+
             acoustic_features = {
-                "f0_mean_hz": get_col("F0semitoneFrom27.5Hz_sma3nz_amean"),
-                "f0_sd_hz": get_col("F0semitoneFrom27.5Hz_sma3nz_stddevNorm"),
-                "jitter_pct": get_col("jitterLocal_sma3nz_amean", 4),
+                "f0_mean_hz": f0_mean_hz,
+                "f0_sd_hz": f0_sd_hz,
+                "jitter_pct": jitter_pct,
                 "shimmer_db": get_col("shimmerLocaldB_sma3nz_amean", 3),
                 "hnr_db": get_col("HNRdBACF_sma3nz_amean", 2),
                 "f1_mean_hz": get_col("F1frequency_sma3nz_amean", 1),
@@ -325,13 +354,13 @@ def calculate_aggregate_metrics(scores: List[float]) -> Dict[str, Any]:
     token_inconsistency = float(np.std(scores)) if n_utterances > 1 else 0.0
 
     if mean_score >= 65.0:
-        risk_label = "Elevated CAS Risk"
-        action_text = "Comprehensive Motor Speech Evaluation (VMPAC / DEMSS) Recommended"
+        risk_label = "Elevated Speech Disorder Risk"
+        action_text = "Comprehensive Pediatric Speech Evaluation (SLP) Recommended"
     elif mean_score >= 40.0:
         risk_label = "Borderline / Monitoring Needed"
         action_text = "Active Clinical Monitoring & Re-Screening Advised"
     else:
-        risk_label = "Low Risk / Typical Speech Sound Development"
+        risk_label = "Low Risk / Typical Speech Development"
         action_text = "Acoustic Parameters Consistent with Typical Pediatric Norms"
 
     return {

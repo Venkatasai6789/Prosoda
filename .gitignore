@@ -1,5 +1,5 @@
 # =============================================================================
-# Aprixia Root .gitignore — Zero Data-Leakage & Clean Repository Guardrails
+# Prosoda Root .gitignore — Zero Data-Leakage & Clean Repository Guardrails
 # =============================================================================
 
 # -----------------------------------------------------------------------------
@@ -26,6 +26,8 @@ backend/uploads/
 **/uploads/
 exports/
 Aprixia_Screening_*.csv
+Prosoda_Screening_*.csv
+prosoda-cohort-summary-*.csv
 cas_clinical_screening_report.csv
 
 # Clinical & evaluation audio datasets (UltraSuite, ENNI, TORGO, etc.)
@@ -102,10 +104,17 @@ hf_cache/
 huggingface/
 torch_cache/
 
-# Loose duplicate notebook/figure artifacts at repository root
+# Loose duplicate notebook/figure artifacts & draft assets
 /08_executed_final.ipynb
 /cross_dataset_score_distribution.png
 .ipynb_checkpoints/
+case-study-posters/
+backup_joblib/
+*.joblib.bak
+scratch/
+live_screens/
+tmp_screens/
+frontend/preview_*.png
 
 # -----------------------------------------------------------------------------
 # 6. Python Environments, Bytecode & Test Caches
@@ -149,8 +158,13 @@ logs/
 tmp/
 temp/
 .agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
 .vscode/
 .idea/
+*.tsbuildinfo
 *.swp
 *.swo
 .DS_Store

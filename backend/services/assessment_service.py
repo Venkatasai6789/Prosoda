@@ -497,7 +497,7 @@ class AssessmentService:
 
                     # Individual recording classification
                     if sc >= 65.0:
-                        rec.classification = "Elevated CAS Risk"
+                        rec.classification = "Elevated Speech Disorder Risk"
                     elif sc >= 40.0:
                         rec.classification = "Borderline"
                     else:

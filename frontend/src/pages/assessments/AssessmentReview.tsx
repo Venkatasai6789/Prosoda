@@ -290,7 +290,7 @@ export const AssessmentReview: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
             Step 3 of 3 · Clinical Review & Attestation
           </span>
         </div>
@@ -307,7 +307,7 @@ export const AssessmentReview: React.FC = () => {
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
                 isSubmissionReady
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs'
-                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-sky-50 text-sky-800 border border-sky-200'
               }`}
             >
               {isSubmissionReady ? (
@@ -317,7 +317,7 @@ export const AssessmentReview: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Clock size={13} strokeWidth={2.4} className="text-amber-600" />
+                  <Clock size={13} strokeWidth={2.4} className="text-sky-600" />
                   <span>Attestation Required ({attestationsSigned}/2)</span>
                 </>
               )}
@@ -355,18 +355,18 @@ export const AssessmentReview: React.FC = () => {
       {/* Processing State: High-Tech Clinical Inference Console */}
       {isProcessing ? (
         <div
-          className="bg-white rounded-2xl border border-[#D7DFE9] p-8 sm:p-10 shadow-sm max-w-3xl mx-auto my-8 text-center"
+          className="bg-white rounded-2xl border border-[#E2EAF4] p-8 sm:p-10 shadow-sm max-w-3xl mx-auto my-8 text-center"
           style={{ width: '100%', maxWidth: '680px', margin: '32px auto' }}
         >
           <div className="relative w-16 h-16 mx-auto mb-5">
-            <div className="absolute inset-0 rounded-2xl bg-indigo-100/70 animate-ping opacity-75" />
-            <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/80 flex items-center justify-center text-[#5145E8] shadow-xs">
+            <div className="absolute inset-0 rounded-2xl bg-sky-100/70 animate-ping opacity-75" />
+            <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100 border border-sky-200/80 flex items-center justify-center text-[#1E293B] shadow-xs">
               <Cpu size={30} className="animate-pulse" />
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-bold text-indigo-700 tracking-wide uppercase mb-3">
-            <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[11px] font-bold text-sky-700 tracking-wide uppercase mb-3">
+            <span className="w-2 h-2 rounded-full bg-sky-600 animate-pulse" />
             Live Machine Learning Inference
           </div>
 
@@ -386,13 +386,13 @@ export const AssessmentReview: React.FC = () => {
           <div className="max-w-md mx-auto mb-6">
             <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1.5">
               <span>Pipeline Progress</span>
-              <span className="font-mono text-indigo-600">
+              <span className="font-mono text-sky-600">
                 {Math.min(100, Math.round((stageIndex / 7) * 100))}%
               </span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/60 p-0.5">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-[#5145E8] transition-all duration-500 ease-out shadow-xs"
+                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-[#1E7AD8] transition-all duration-500 ease-out shadow-xs"
                 style={{ width: `${Math.min(100, Math.round((stageIndex / 7) * 100))}%` }}
               />
             </div>
@@ -440,7 +440,7 @@ export const AssessmentReview: React.FC = () => {
                   key={stg.title}
                   className={`flex items-start gap-3 p-2 rounded-xl transition-all ${
                     isCurrent
-                      ? 'bg-white border border-indigo-200 shadow-xs'
+                      ? 'bg-white border border-sky-200 shadow-xs'
                       : isDone
                       ? 'bg-transparent text-emerald-800'
                       : 'opacity-50 text-slate-400'
@@ -453,7 +453,7 @@ export const AssessmentReview: React.FC = () => {
                         <Check size={10} strokeWidth={3} />
                       </div>
                     ) : isCurrent ? (
-                      <div className="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center animate-pulse">
+                      <div className="w-4 h-4 rounded-full bg-sky-600 text-white flex items-center justify-center animate-pulse">
                         <Activity size={10} />
                       </div>
                     ) : (
@@ -468,7 +468,7 @@ export const AssessmentReview: React.FC = () => {
                     <div
                       className={`font-semibold ${
                         isCurrent
-                          ? 'text-indigo-900 font-bold'
+                          ? 'text-sky-900 font-bold'
                           : isDone
                           ? 'text-slate-900'
                           : 'text-slate-500'
@@ -485,7 +485,7 @@ export const AssessmentReview: React.FC = () => {
             })}
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-xs font-semibold text-indigo-700 animate-pulse">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs font-semibold text-sky-700 animate-pulse">
             <Activity size={14} className="shrink-0" />
             <span>{currentStage || 'Initializing inference pipeline...'}</span>
           </div>
@@ -500,23 +500,23 @@ export const AssessmentReview: React.FC = () => {
           {/* SECTION A: Three Clinical Dossier Overview Cards */}
           <div
             className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '20px' }}
+            
           >
             {/* Card 1: Patient Identity & Demographics */}
             <div
-              className="bg-white rounded-2xl border border-[#D7DFE9] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-indigo-300 transition-all overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-[#E2EAF4] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-sky-300 transition-all overflow-hidden flex flex-col justify-between"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '16px',
-                border: '1px solid #D7DFE9',
+                border: '1px solid #E2EAF4',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               }}
             >
               <div
-                className="h-1 bg-gradient-to-r from-indigo-500 to-indigo-600"
-                style={{ height: '4px', background: 'linear-gradient(to right, #4F46E5, #6366F1)' }}
+                className="h-1 bg-gradient-to-r from-sky-500 to-sky-600"
+                style={{ height: '4px', background: 'linear-gradient(to right, #2E96E8, #40A6EA)' }}
               />
               <div
                 style={{
@@ -539,13 +539,13 @@ export const AssessmentReview: React.FC = () => {
                       borderBottom: '1px solid #F1F5F9',
                     }}
                   >
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 tracking-wider uppercase">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700 tracking-wider uppercase">
                       <User size={13} strokeWidth={2.4} /> Patient Profile
                     </span>
                     <button
                       type="button"
                       onClick={() => navigate('/assessments/new')}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5145E8] hover:text-[#4335CE] transition-colors py-1 px-2.5 rounded-lg bg-indigo-50/80 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E293B] hover:text-[#1665BA] transition-colors py-1 px-2.5 rounded-lg bg-sky-50/80 hover:bg-sky-100"
                       aria-label="Edit patient profile"
                     >
                       <Edit3 size={11} />
@@ -561,7 +561,7 @@ export const AssessmentReview: React.FC = () => {
                       className="flex items-center gap-2 mt-2"
                       style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}
                     >
-                      <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200">
+                      <span className="font-mono text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-200">
                         {draft.patient.patientId || 'Pending ID'}
                       </span>
                       {draft.patient.patientId && (
@@ -636,19 +636,19 @@ export const AssessmentReview: React.FC = () => {
 
             {/* Card 2: Assessment Context & Observations */}
             <div
-              className="bg-white rounded-2xl border border-[#D7DFE9] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-blue-300 transition-all overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-[#E2EAF4] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-blue-300 transition-all overflow-hidden flex flex-col justify-between"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '16px',
-                border: '1px solid #D7DFE9',
+                border: '1px solid #E2EAF4',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               }}
             >
               <div
-                className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500"
-                style={{ height: '4px', background: 'linear-gradient(to right, #2563EB, #4F46E5)' }}
+                className="h-1 bg-gradient-to-r from-blue-500 to-sky-500"
+                style={{ height: '4px', background: 'linear-gradient(to right, #2E96E8, #2E96E8)' }}
               />
               <div
                 style={{
@@ -677,7 +677,7 @@ export const AssessmentReview: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('/assessments/new')}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5145E8] hover:text-[#4335CE] transition-colors py-1 px-2.5 rounded-lg bg-indigo-50/80 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E293B] hover:text-[#1665BA] transition-colors py-1 px-2.5 rounded-lg bg-sky-50/80 hover:bg-sky-100"
                       aria-label="Edit session context"
                     >
                       <Edit3 size={11} />
@@ -707,9 +707,9 @@ export const AssessmentReview: React.FC = () => {
                     </span>
                     {draft.assessment.clinicalNotes ? (
                       <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-slate-700 text-[11.5px] leading-relaxed line-clamp-3">
-                        <span className="text-indigo-600 font-serif font-bold text-sm mr-1">“</span>
+                        <span className="text-sky-600 font-serif font-bold text-sm mr-1">“</span>
                         <span className="italic">{draft.assessment.clinicalNotes}</span>
-                        <span className="text-indigo-600 font-serif font-bold text-sm ml-1">”</span>
+                        <span className="text-sky-600 font-serif font-bold text-sm ml-1">”</span>
                       </div>
                     ) : (
                       <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-dashed border-slate-200 text-slate-400 italic text-[11px]">
@@ -737,11 +737,11 @@ export const AssessmentReview: React.FC = () => {
 
             {/* Card 3: Speech Audio Corpus & Validation */}
             <div
-              className="bg-white rounded-2xl border border-[#D7DFE9] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-emerald-300 transition-all overflow-hidden flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-[#E2EAF4] shadow-[0_2px_8px_rgba(23,34,53,0.04)] hover:border-emerald-300 transition-all overflow-hidden flex flex-col justify-between"
               style={{
                 background: '#FFFFFF',
                 borderRadius: '16px',
-                border: '1px solid #D7DFE9',
+                border: '1px solid #E2EAF4',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -749,7 +749,7 @@ export const AssessmentReview: React.FC = () => {
             >
               <div
                 className="h-1 bg-gradient-to-r from-emerald-500 to-teal-500"
-                style={{ height: '4px', background: 'linear-gradient(to right, #059669, #10B981)' }}
+                style={{ height: '4px', background: 'linear-gradient(to right, #199473, #10B981)' }}
               />
               <div
                 style={{
@@ -778,7 +778,7 @@ export const AssessmentReview: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('/assessments/new')}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#5145E8] hover:text-[#4335CE] transition-colors py-1 px-2.5 rounded-lg bg-indigo-50/80 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E293B] hover:text-[#1665BA] transition-colors py-1 px-2.5 rounded-lg bg-sky-50/80 hover:bg-sky-100"
                       aria-label="Modify audio recordings"
                     >
                       <Edit3 size={11} />
@@ -855,11 +855,11 @@ export const AssessmentReview: React.FC = () => {
 
           {/* SECTION B: Staged Audio Recordings Inspection Table with SVG Waveform & Interactive Scrubber */}
           <div
-            className="bg-white rounded-2xl border border-[#D7DFE9] shadow-[0_2px_8px_rgba(23,34,53,0.04)]"
+            className="bg-white rounded-2xl border border-[#E2EAF4] shadow-[0_2px_8px_rgba(23,34,53,0.04)]"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
-              border: '1px solid #D7DFE9',
+              border: '1px solid #E2EAF4',
               padding: '24px 26px',
             }}
           >
@@ -887,7 +887,7 @@ export const AssessmentReview: React.FC = () => {
               </div>
 
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-600 bg-slate-50 px-3 py-1 rounded-lg border border-slate-200 shrink-0">
-                <Sliders size={12} className="text-indigo-600" />
+                <Sliders size={12} className="text-sky-600" />
                 <span>16 kHz Mono · eGeMAPSv02 & HuBERT Ready</span>
               </div>
             </div>
@@ -902,7 +902,7 @@ export const AssessmentReview: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/assessments/new')}
-                  className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-semibold text-xs transition"
+                  className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 font-semibold text-xs transition"
                 >
                   <Edit3 size={12} />
                   <span>Upload Recordings</span>
@@ -925,7 +925,7 @@ export const AssessmentReview: React.FC = () => {
                       key={rec.id}
                       className={`p-4 rounded-xl border transition-all ${
                         isCurrentPlaying
-                          ? 'bg-indigo-50/40 border-indigo-300 shadow-xs ring-1 ring-indigo-200'
+                          ? 'bg-sky-50/40 border-sky-300 shadow-xs ring-1 ring-sky-200'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                       style={{
@@ -950,8 +950,8 @@ export const AssessmentReview: React.FC = () => {
                             onClick={() => handlePlayToggle(rec)}
                             className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all shrink-0 border ${
                               isCurrentPlaying
-                                ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs shadow-indigo-200'
-                                : 'bg-indigo-50/80 border-indigo-100 text-indigo-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600'
+                                ? 'bg-sky-600 border-sky-600 text-white shadow-xs shadow-sky-200'
+                                : 'bg-sky-50/80 border-sky-100 text-sky-700 hover:bg-sky-600 hover:text-white hover:border-sky-600'
                             }`}
                             style={{
                               width: '42px',
@@ -982,7 +982,7 @@ export const AssessmentReview: React.FC = () => {
                               </span>
                             </div>
                             <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-500 font-mono">
-                              <span className="text-indigo-700 font-bold">
+                              <span className="text-sky-700 font-bold">
                                 {formatDuration(currentRecTime)}
                               </span>
                               <span className="text-slate-300">/</span>
@@ -1036,9 +1036,9 @@ export const AssessmentReview: React.FC = () => {
                                     fill={
                                       isCurrentPlaying
                                         ? isPlayed
-                                          ? '#5145E8'
+                                          ? '#1E7AD8'
                                           : '#CBD5E1'
-                                        : '#94A3B8'
+                                        : '#7F93B2'
                                     }
                                     opacity={
                                       isCurrentPlaying
@@ -1056,7 +1056,7 @@ export const AssessmentReview: React.FC = () => {
                             {/* Scrubber Playhead Indicator */}
                             {isCurrentPlaying && (
                               <div
-                                className="absolute top-0 bottom-0 w-1 bg-indigo-600 shadow-sm pointer-events-none rounded-full"
+                                className="absolute top-0 bottom-0 w-1 bg-sky-600 shadow-sm pointer-events-none rounded-full"
                                 style={{ left: `${progressPercent}%` }}
                               />
                             )}
@@ -1071,9 +1071,9 @@ export const AssessmentReview: React.FC = () => {
                           <span
                             className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 shadow-xs"
                             style={{
-                              background: '#ECFDF5',
+                              background: '#ECF5E4',
                               color: '#065F46',
-                              border: '1px solid #A7F3D0',
+                              border: '1px solid #C9E4C5',
                               borderRadius: '9999px',
                               padding: '4px 10px',
                               fontSize: '11px',
@@ -1122,7 +1122,7 @@ export const AssessmentReview: React.FC = () => {
                 style={{ display: 'flex', alignItems: 'center', gap: '10px' }}
               >
                 <div
-                  className="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shrink-0"
+                  className="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0"
                   style={{
                     width: '30px',
                     height: '30px',
@@ -1174,7 +1174,7 @@ export const AssessmentReview: React.FC = () => {
                 </span>
                 <span className="text-slate-500 font-bold">=</span>
                 <span
-                  className="px-2.5 py-1 rounded-md bg-indigo-900/60 text-indigo-300 font-bold border border-indigo-700/60"
+                  className="px-2.5 py-1 rounded-md bg-sky-900/60 text-sky-300 font-bold border border-sky-700/60"
                   style={{
                     background: 'rgba(49, 46, 129, 0.6)',
                     border: '1px solid rgba(67, 56, 202, 0.6)',
@@ -1192,11 +1192,11 @@ export const AssessmentReview: React.FC = () => {
 
           {/* SECTION D: Elevated Clinician Attestation Cards */}
           <div
-            className="bg-white rounded-2xl border border-[#D7DFE9] shadow-[0_2px_8px_rgba(23,34,53,0.04)]"
+            className="bg-white rounded-2xl border border-[#E2EAF4] shadow-[0_2px_8px_rgba(23,34,53,0.04)]"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
-              border: '1px solid #D7DFE9',
+              border: '1px solid #E2EAF4',
               padding: '24px 26px',
             }}
           >
@@ -1213,7 +1213,7 @@ export const AssessmentReview: React.FC = () => {
             >
               <div>
                 <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck size={17} className="text-indigo-600" />
+                  <ShieldCheck size={17} className="text-sky-600" />
                   <span>Clinician Pre-Submission Attestation</span>
                 </h4>
                 <p className="text-[11.5px] text-slate-500 mt-0.5">
@@ -1225,7 +1225,7 @@ export const AssessmentReview: React.FC = () => {
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                   verifiedPatient && verifiedAudio
                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                    : 'bg-sky-50 text-sky-800 border border-sky-200'
                 }`}
               >
                 {verifiedPatient && verifiedAudio ? (
@@ -1235,7 +1235,7 @@ export const AssessmentReview: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <Clock size={13} strokeWidth={2.4} className="text-amber-600" />
+                    <Clock size={13} strokeWidth={2.4} className="text-sky-600" />
                     <span>Attestations Incomplete ({attestationsSigned}/2)</span>
                   </>
                 )}
@@ -1248,7 +1248,7 @@ export const AssessmentReview: React.FC = () => {
                 onClick={() => setVerifiedPatient(!verifiedPatient)}
                 className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all flex items-start gap-4 select-none ${
                   verifiedPatient
-                    ? 'bg-indigo-50/50 border-indigo-400 ring-1 ring-indigo-200 shadow-xs'
+                    ? 'bg-sky-50/50 border-sky-400 ring-1 ring-sky-200 shadow-xs'
                     : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 hover:bg-slate-100/60'
                 }`}
                 style={{
@@ -1258,7 +1258,7 @@ export const AssessmentReview: React.FC = () => {
                   padding: '16px 20px',
                   borderRadius: '14px',
                   cursor: 'pointer',
-                  border: verifiedPatient ? '1.5px solid #6366F1' : '1px solid #E2E8F0',
+                  border: verifiedPatient ? '1.5px solid #40A6EA' : '1px solid #E2E8F0',
                   background: verifiedPatient ? 'rgba(238, 242, 255, 0.6)' : '#F8FAFC',
                 }}
                 role="checkbox"
@@ -1275,15 +1275,15 @@ export const AssessmentReview: React.FC = () => {
                   <div
                     className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
                       verifiedPatient
-                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
+                        ? 'bg-sky-600 border-sky-600 text-white shadow-xs'
                         : 'border-slate-300 bg-white'
                     }`}
                     style={{
                       width: '20px',
                       height: '20px',
                       borderRadius: '6px',
-                      border: verifiedPatient ? '1px solid #4F46E5' : '1px solid #CBD5E1',
-                      background: verifiedPatient ? '#4F46E5' : '#FFFFFF',
+                      border: verifiedPatient ? '1px solid #2E96E8' : '1px solid #CBD5E1',
+                      background: verifiedPatient ? '#2E96E8' : '#FFFFFF',
                       color: '#FFFFFF',
                       display: 'flex',
                       alignItems: 'center',
@@ -1303,7 +1303,7 @@ export const AssessmentReview: React.FC = () => {
                       1. Patient Identity & Chronological Age Verification
                     </span>
                     {verifiedPatient && (
-                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100/70 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-sky-700 bg-sky-100/70 px-2 py-0.5 rounded-full">
                         Verified
                       </span>
                     )}
@@ -1332,7 +1332,7 @@ export const AssessmentReview: React.FC = () => {
                 onClick={() => setVerifiedAudio(!verifiedAudio)}
                 className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all flex items-start gap-4 select-none ${
                   verifiedAudio
-                    ? 'bg-indigo-50/50 border-indigo-400 ring-1 ring-indigo-200 shadow-xs'
+                    ? 'bg-sky-50/50 border-sky-400 ring-1 ring-sky-200 shadow-xs'
                     : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300 hover:bg-slate-100/60'
                 }`}
                 style={{
@@ -1342,7 +1342,7 @@ export const AssessmentReview: React.FC = () => {
                   padding: '16px 20px',
                   borderRadius: '14px',
                   cursor: 'pointer',
-                  border: verifiedAudio ? '1.5px solid #6366F1' : '1px solid #E2E8F0',
+                  border: verifiedAudio ? '1.5px solid #40A6EA' : '1px solid #E2E8F0',
                   background: verifiedAudio ? 'rgba(238, 242, 255, 0.6)' : '#F8FAFC',
                 }}
                 role="checkbox"
@@ -1359,15 +1359,15 @@ export const AssessmentReview: React.FC = () => {
                   <div
                     className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
                       verifiedAudio
-                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
+                        ? 'bg-sky-600 border-sky-600 text-white shadow-xs'
                         : 'border-slate-300 bg-white'
                     }`}
                     style={{
                       width: '20px',
                       height: '20px',
                       borderRadius: '6px',
-                      border: verifiedAudio ? '1px solid #4F46E5' : '1px solid #CBD5E1',
-                      background: verifiedAudio ? '#4F46E5' : '#FFFFFF',
+                      border: verifiedAudio ? '1px solid #2E96E8' : '1px solid #CBD5E1',
+                      background: verifiedAudio ? '#2E96E8' : '#FFFFFF',
                       color: '#FFFFFF',
                       display: 'flex',
                       alignItems: 'center',
@@ -1387,7 +1387,7 @@ export const AssessmentReview: React.FC = () => {
                       2. Speech Audio Quality & Protocol Compliance
                     </span>
                     {verifiedAudio && (
-                      <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100/70 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-sky-700 bg-sky-100/70 px-2 py-0.5 rounded-full">
                         Verified
                       </span>
                     )}
@@ -1407,11 +1407,11 @@ export const AssessmentReview: React.FC = () => {
 
           {/* SECTION E: Elevated Clinical Footer Actions Bar */}
           <div
-            className="bg-white rounded-2xl border border-[#D7DFE9] p-5 shadow-[0_2px_8px_rgba(23,34,53,0.04)] flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="bg-white rounded-2xl border border-[#E2EAF4] p-5 shadow-[0_2px_8px_rgba(23,34,53,0.04)] flex flex-col sm:flex-row items-center justify-between gap-4"
             style={{
               background: '#FFFFFF',
               borderRadius: '16px',
-              border: '1px solid #D7DFE9',
+              border: '1px solid #E2EAF4',
               padding: '20px 24px',
               display: 'flex',
               justifyContent: 'space-between',
@@ -1447,18 +1447,18 @@ export const AssessmentReview: React.FC = () => {
             >
               {!isSubmissionReady && (
                 <span
-                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-amber-800 bg-amber-50 px-3.5 py-2 rounded-xl border border-amber-200 text-center"
+                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-sky-800 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 text-center"
                   style={{
-                    background: '#FFFBEB',
-                    color: '#92400E',
-                    border: '1px solid #FDE68A',
+                    background: '#E7F3FD',
+                    color: '#1E4E8C',
+                    border: '1px solid #BFE0FA',
                     padding: '8px 14px',
                     borderRadius: '10px',
                     fontSize: '11.5px',
                     fontWeight: 500,
                   }}
                 >
-                  <Info size={14} className="shrink-0 text-amber-600" />
+                  <Info size={14} className="shrink-0 text-sky-600" />
                   <span>Please check both sign-off boxes to enable screening</span>
                 </span>
               )}
@@ -1469,7 +1469,7 @@ export const AssessmentReview: React.FC = () => {
                 onClick={handleConfirmSubmit}
                 className={`inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-xl text-xs font-bold transition-all w-full sm:w-auto shadow-xs whitespace-nowrap ${
                   isSubmissionReady
-                    ? 'bg-[#5145E8] hover:bg-[#4335CE] text-white shadow-indigo-200 hover:shadow-indigo-300 cursor-pointer active:scale-[0.99]'
+                    ? 'bg-[#1E7AD8] hover:bg-[#1665BA] text-white shadow-sky-200 hover:shadow-sky-300 cursor-pointer active:scale-[0.99]'
                     : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-200/80'
                 }`}
                 style={{
@@ -1480,11 +1480,11 @@ export const AssessmentReview: React.FC = () => {
                   borderRadius: '12px',
                   fontSize: '12px',
                   fontWeight: 700,
-                  border: isSubmissionReady ? '1px solid #4335CE' : '1px solid #E2E8F0',
-                  background: isSubmissionReady ? '#5145E8' : '#E2E8F0',
-                  color: isSubmissionReady ? '#FFFFFF' : '#94A3B8',
+                  border: isSubmissionReady ? '1px solid #1665BA' : '1px solid #E2E8F0',
+                  background: isSubmissionReady ? '#1E7AD8' : '#E2E8F0',
+                  color: isSubmissionReady ? '#FFFFFF' : '#7F93B2',
                   cursor: isSubmissionReady ? 'pointer' : 'not-allowed',
-                  boxShadow: isSubmissionReady ? '0 2px 8px rgba(81, 69, 232, 0.25)' : 'none',
+                  boxShadow: isSubmissionReady ? '0 2px 8px rgba(46, 150, 232, 0.25)' : 'none',
                 }}
                 aria-label="Execute Real ML Screening"
               >

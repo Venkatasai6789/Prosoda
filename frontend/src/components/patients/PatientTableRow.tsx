@@ -56,7 +56,7 @@ export const PatientTableRow: React.FC<PatientTableRowProps> = ({
               </span>
             )}
             <span className="patient-cohort-label">
-              <Sparkles size={11} className="text-indigo-400" />
+              <Sparkles size={11} className="text-sky-400" />
               Pediatric Acoustic Profile
             </span>
           </div>

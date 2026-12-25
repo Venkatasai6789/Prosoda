@@ -142,9 +142,9 @@ export const RecordingQueueItem: React.FC<RecordingQueueItemProps> = ({
           aria-label={isPlaying ? `Pause ${recording.fileName}` : `Play ${recording.fileName}`}
         >
           {isPlaying ? (
-            <Pause size={13} className="fill-current text-[#5545E8]" />
+            <Pause size={13} className="fill-current text-[#1E293B]" />
           ) : (
-            <Play size={13} className="fill-current text-[#5545E8] translate-x-0.5" />
+            <Play size={13} className="fill-current text-[#1E293B] translate-x-0.5" />
           )}
         </button>
 
@@ -166,7 +166,7 @@ export const RecordingQueueItem: React.FC<RecordingQueueItemProps> = ({
                   width="1.8"
                   height={barHeight}
                   rx="0.9"
-                  fill={isPlayed ? '#5545E8' : '#76A8CE'}
+                  fill={isPlayed ? '#1E7AD8' : '#76A8CE'}
                   className="transition-colors duration-100"
                 />
               );

@@ -1,55 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
-  --app-bg: #F2F5FA;
-  --surface: #FFFFFF;
-  --surface-subtle: #F7F9FC;
+  /* === Prosoda Design System — Derived Directly from C2 Logo Mark === */
+  /* Logo Gradient Spectrum: #1E7AD8 (Cerulean) → #4DB3FA (Sky) → #8FD4FF (Azure) */
 
-  --text-primary: #172235;
-  --text-secondary: #64748B;
-  --text-muted: #94A3B8;
+  /* Brand Logo Blue Scale (replaces harsh dark navy #1B274D on UI controls & charts) */
+  --brand-700: #1665BA;
+  --brand-600: #1E7AD8;
+  --brand-500: #339CF0;
+  --brand-400: #4DB3FA;
+  --brand-300: #7EC8FD;
+  --brand-200: #B4E0FE;
+  --brand-100: #DCeffd;
+  --brand-50: #F0F8FF;
 
-  --border: #E3E9F1;
-  --border-strong: #D5DDE8;
+  /* Backward-compatible semantic aliases */
+  --navy-950: #182334;
+  --navy-900: #1E7AD8;
+  --navy-800: #1665BA;
+  --navy-700: #339CF0;
+  --cerulean-700: #1665BA;
+  --cerulean-600: #1E7AD8;
+  --cerulean-500: #339CF0;
+  --sky-400: #4DB3FA;
+  --azure-300: #7EC8FD;
+  --azure-200: #B4E0FE;
+  --ice-100: #DCF0FE;
+  --ice-50: #F0F8FF;
 
-  --primary: #5145E8;
-  --primary-light: #EEF0FF;
-  --primary-hover: #4335CE;
-
-  --reference-blue: #55A7D5;
-  --patient-orange: #ED8A46;
-
-  --success: #25856C;
-  --warning: #C58A36;
-  --danger: #C94E57;
-
-  --chart-grid: #E5EAF1;
-
-  --canvas: #F2F5FA;
+  /* Neutral Crisp Surfaces & Borders */
+  --app-bg: #EEF6FC;
+  --canvas: #EEF6FC;
   --workspace: #FFFFFF;
-  --divider: #EDF0F4;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F9FE;
+  --surface-muted: #ECF4FC;
+  --hatch-bg: #F3F8FD;
+  --hatch-stripe: #E5EFF9;
 
-  --chart-blue: #55A7D5;
-  --chart-violet: #818CF8;
+  --border: #E2ECF6;
+  --border-strong: #CBDCEE;
+  --divider: #ECF2F8;
 
-  --success-bg: #ECFDF5;
-  --success-text: #25856C;
+  /* Neutral Slate Text Hierarchy (never heavy blue-black blocks) */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #8B9BB2;
 
-  --pending-bg: #F1EDFC;
-  --pending-text: #6E55B8;
+  /* Primary Action Mapping */
+  --primary: #1E7AD8;
+  --primary-hover: #1665BA;
+  --primary-light: #F0F8FF;
+  --primary-soft: #E5F3FE;
+  --accent: #4DB3FA;
+  --accent-hover: #339CF0;
 
-  --review-bg: #FFFBEB;
-  --review-text: #C58A36;
+  /* Data Series (Logo Blue shades — zero orange, zero heavy dark navy) */
+  --reference-blue: #8AB4D8;
+  --patient-blue: #1E7AD8;
+  --chart-blue: #1E7AD8;
+  --chart-sky: #4DB3FA;
+  --chart-azure: #8FD4FF;
+  --chart-muted: #B6C7DA;
+  --chart-grid: #EAF1F8;
 
-  --danger-bg: #FEF2F2;
-  --danger-text: #C94E57;
+  /* Calm Semantic Status Tokens */
+  --success: #169B75;
+  --success-bg: #EBF7F2;
+  --success-text: #127C5E;
+  --success-border: #C4E7D9;
 
-  --radius-small: 8px;
-  --radius-medium: 12px;
+  --info: #1E7AD8;
+  --info-bg: #EDF6FE;
+  --info-text: #1665BA;
+  --info-border: #C8E3FC;
+
+  --pending-bg: #F1F5FA;
+  --pending-text: #475D7A;
+  --pending-border: #D5E0EC;
+
+  --warning: #2A6EA6;
+  --review-bg: #EDF6FE;
+  --review-text: #1962A8;
+  --review-border: #C6E2FC;
+
+  --danger: #C24B5B;
+  --danger-bg: #FDF2F4;
+  --danger-text: #A63646;
+  --danger-border: #F0CDD3;
+
+  /* Geometry & Elevation */
+  --radius-small: 9px;
+  --radius-medium: 14px;
   --radius-large: 16px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
 
+  --shadow-card: 0 1px 2px rgba(30, 41, 59, 0.025), 0 6px 18px rgba(30, 122, 216, 0.03);
+  --shadow-card-hover: 0 2px 6px rgba(30, 41, 59, 0.04), 0 12px 26px rgba(30, 122, 216, 0.06);
+  --shadow-popover: 0 12px 32px rgba(30, 41, 59, 0.1), 0 2px 6px rgba(30, 41, 59, 0.04);
+  --shadow-workspace: 0 10px 38px rgba(30, 122, 216, 0.065);
+  --shadow-brand: 0 3px 12px rgba(30, 122, 216, 0.24);
+  --shadow-brand-hover: 0 6px 18px rgba(30, 122, 216, 0.32);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing Scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -61,33 +120,167 @@
   --space-12: 48px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html, body {
+    background: linear-gradient(155deg, #E8F4FE 0%, #F5FAFF 46%, #E6F2FD 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 }
 
-html, body {
-  background-color: var(--canvas);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ingot UI shared reusable surface & control utilities */
+.ingot-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ingot-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ingot-hatched-track {
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--hatch-bg),
+    var(--hatch-bg) 5px,
+    var(--hatch-stripe) 5px,
+    var(--hatch-stripe) 10px
+  );
+}
+
+.ingot-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  background: #FAFDFE;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ingot-filter-pill:hover {
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+  background: var(--brand-50);
+}
+
+/* Prosoda Logo Blue Gradient Primary CTA */
+.btn-prosoda-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #1E7AD8 0%, #3EA5F6 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-prosoda-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1868BC 0%, #2C96EB 100%);
+  box-shadow: var(--shadow-brand-hover);
+  transform: translateY(-0.5px);
+}
+
+.btn-prosoda-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-prosoda-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #1E7AD8 0%, #4DB3FA 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-prosoda-accent:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: var(--shadow-brand-hover);
+  transform: translateY(-0.5px);
+}
+
+.btn-prosoda-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  background: #FFFFFF;
   color: var(--text-primary);
-  min-height: 100vh;
-  width: 100%;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
+.btn-prosoda-secondary:hover:not(:disabled) {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
 }
 
-/* Custom subtle scrollbar */
+/* Custom subtle blue-slate scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -95,10 +288,37 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4DCE8;
+  background: #C7DBF0;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B6C2D4;
+  background: #A2C2E3;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

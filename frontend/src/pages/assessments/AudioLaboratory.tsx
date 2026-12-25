@@ -113,7 +113,7 @@ export const AudioLaboratory: React.FC = () => {
   if (isLoadingAssessment) {
     return (
       <main className="dashboard-page max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-col items-center justify-center min-h-[50vh]">
-        <div className="w-8 h-8 border-3 border-[#5145E8] border-t-transparent rounded-full animate-spin mb-3.5" />
+        <div className="w-8 h-8 border-3 border-[#1E7AD8] border-t-transparent rounded-full animate-spin mb-3.5" />
         <span className="text-xs font-semibold text-slate-600 tracking-wide">
           Loading Audio Analysis Laboratory...
         </span>
@@ -124,8 +124,8 @@ export const AudioLaboratory: React.FC = () => {
   if (error && !assessment) {
     return (
       <main className="dashboard-page max-w-7xl mx-auto px-4 sm:px-6 py-6">
-        <div className="p-8 max-w-lg mx-auto text-center bg-white rounded-xl border border-[#E3E9F1] shadow-xs mt-6">
-          <div className="w-10 h-10 rounded-full bg-[#FEF2F2] border border-[#FCA5A5] flex items-center justify-center mx-auto text-[#C94E57] mb-3">
+        <div className="p-8 max-w-lg mx-auto text-center bg-white rounded-xl border border-[#E2EAF4] shadow-xs mt-6">
+          <div className="w-10 h-10 rounded-full bg-[#FBF1F3] border border-[#FCA5A5] flex items-center justify-center mx-auto text-[#9E3342] mb-3">
             <AlertCircle size={20} />
           </div>
           <h3 className="text-base font-bold text-slate-900 mb-1.5">
@@ -134,7 +134,7 @@ export const AudioLaboratory: React.FC = () => {
           <p className="text-xs text-slate-600 mb-5 leading-relaxed">{error}</p>
           <button
             type="button"
-            className="px-4 py-2 rounded-lg bg-[#5145E8] hover:bg-[#4335CE] text-white text-xs font-semibold transition"
+            className="px-4 py-2 rounded-lg bg-[#1E7AD8] hover:bg-[#1665BA] text-white text-xs font-semibold transition"
             onClick={() => navigate('/assessments')}
           >
             Return to Archive
@@ -187,8 +187,8 @@ export const AudioLaboratory: React.FC = () => {
         {/* Left Visualization Column (Approx 72% / col-span-8 or 9) */}
         <div className="lg:col-span-8 xl:col-span-9 space-y-4">
           {isLoadingAnalysis ? (
-            <div className="bg-white rounded-xl border border-[#E3E9F1] p-16 text-center shadow-xs flex flex-col items-center justify-center min-h-[480px]">
-              <div className="w-8 h-8 border-3 border-[#5145E8] border-t-transparent rounded-full animate-spin mb-3" />
+            <div className="bg-white rounded-xl border border-[#E2EAF4] p-16 text-center shadow-xs flex flex-col items-center justify-center min-h-[480px]">
+              <div className="w-8 h-8 border-3 border-[#1E7AD8] border-t-transparent rounded-full animate-spin mb-3" />
               <span className="text-xs font-semibold text-slate-600">
                 Computing Waveform, Log-Mel Spectrogram & Pitch Contour...
               </span>
@@ -201,7 +201,7 @@ export const AudioLaboratory: React.FC = () => {
               currentTime={currentTime}
             />
           ) : (
-            <div className="bg-white rounded-xl border border-[#E3E9F1] p-12 text-center text-xs text-slate-500 shadow-xs">
+            <div className="bg-white rounded-xl border border-[#E2EAF4] p-12 text-center text-xs text-slate-500 shadow-xs">
               No audio analysis data available for this recording.
             </div>
           )}
@@ -216,7 +216,7 @@ export const AudioLaboratory: React.FC = () => {
               onClearInterval={handleClearInterval}
             />
           ) : (
-            <div className="bg-white rounded-xl border border-[#E3E9F1] p-6 text-center text-xs text-slate-400">
+            <div className="bg-white rounded-xl border border-[#E2EAF4] p-6 text-center text-xs text-slate-400">
               Select a valid recording to inspect acoustic features.
             </div>
           )}

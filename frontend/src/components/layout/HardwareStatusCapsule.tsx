@@ -9,7 +9,6 @@ export const HardwareStatusCapsule: React.FC = () => {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  // Close popover when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
@@ -32,13 +31,13 @@ export const HardwareStatusCapsule: React.FC = () => {
     return (bytes / 1024).toFixed(1) + ' KB';
   };
 
-  const freePct = status && status.total_bytes > 0
-    ? Math.round((status.free_bytes / status.total_bytes) * 100)
-    : 0;
+  const freePct =
+    status && status.total_bytes > 0
+      ? Math.round((status.free_bytes / status.total_bytes) * 100)
+      : 0;
 
   return (
     <div className="hardware-capsule-wrapper" ref={popoverRef}>
-      {/* Telemetry Capsule Widget (No Green Bubbles) */}
       <button
         type="button"
         onClick={() => setPopoverOpen(!popoverOpen)}
@@ -48,21 +47,21 @@ export const HardwareStatusCapsule: React.FC = () => {
       >
         <div className="capsule-icon-box" aria-hidden="true">
           {isRecording ? (
-            <Activity size={13} className="text-indigo-600 animate-pulse" />
+            <Activity size={13} className="text-[#2E96E8] animate-pulse" />
           ) : isConnected ? (
-            <Cpu size={13} className="text-slate-600" />
+            <Cpu size={13} className="text-[#1E6FB8]" />
           ) : (
-            <AlertCircle size={13} className="text-slate-400" />
+            <AlertCircle size={13} className="text-[#7F93B2]" />
           )}
         </div>
 
         <div className="capsule-text-group">
-          <span className="capsule-label">ESP32 UNIT</span>
-          <span className="capsule-value">
+          <span className="capsule-label">ESP32 Unit</span>
+          <span className="capsule-value tabular-nums">
             {loading ? (
               'Detecting...'
             ) : isRecording ? (
-              <span className="recording-text">Recording Take...</span>
+              <span className="recording-text">Recording...</span>
             ) : isConnected ? (
               `Online · ${freePct}% Free`
             ) : (
@@ -71,10 +70,12 @@ export const HardwareStatusCapsule: React.FC = () => {
           </span>
         </div>
 
-        <ChevronDown size={12} className="capsule-chevron text-slate-400" />
+        <ChevronDown
+          size={12}
+          className={`capsule-chevron text-[#7F93B2] ${popoverOpen ? 'rotate-180' : ''}`}
+        />
       </button>
 
-      {/* Floating Telemetry Popover Drawer */}
       {popoverOpen && (
         <div className="hardware-telemetry-popover" role="dialog" aria-label="Hardware Telemetry Details">
           <div className="popover-header">
@@ -83,7 +84,7 @@ export const HardwareStatusCapsule: React.FC = () => {
               <p className="popover-subtitle">ESP32-D0WD-V3 Acquisition Unit</p>
             </div>
             <span className={`telemetry-status-pill ${isConnected ? 'online' : 'offline'}`}>
-              {isConnected ? (isRecording ? 'Recording' : 'Active') : 'Disconnected'}
+              {isConnected ? (isRecording ? 'Recording' : 'Active') : 'Offline'}
             </span>
           </div>
 
@@ -101,8 +102,10 @@ export const HardwareStatusCapsule: React.FC = () => {
                 <HardDrive size={12} className="spec-icon" />
                 LittleFS Storage
               </span>
-              <span className="spec-value">
-                {isConnected ? `${formatBytes(status?.free_bytes || 0)} Free / ${formatBytes(status?.total_bytes || 0)}` : 'Unavailable'}
+              <span className="spec-value tabular-nums">
+                {isConnected
+                  ? `${formatBytes(status?.free_bytes || 0)} Free / ${formatBytes(status?.total_bytes || 0)}`
+                  : 'Unavailable'}
               </span>
             </div>
 

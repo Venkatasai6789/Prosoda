@@ -135,7 +135,7 @@ export const AudioUploadDropzone: React.FC<AudioUploadDropzoneProps> = ({
 
       {duplicateWarning && (
         <div className="duplicate-alert" role="alert">
-          <FileAudio size={14} className="text-amber-600 shrink-0" />
+          <FileAudio size={14} className="text-sky-600 shrink-0" />
           <span>{duplicateWarning}</span>
         </div>
       )}

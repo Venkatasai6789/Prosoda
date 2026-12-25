@@ -1,12 +1,7 @@
 import React from 'react';
-import {
-  FileAudio,
-  CheckCircle2,
-  AlertTriangle,
-  Play,
-  RotateCcw,
-} from 'lucide-react';
+import { FileAudio, Play, RotateCcw } from 'lucide-react';
 import type { AudioAnalysisResponse } from '../../services/assessmentApi';
+import IngotHatchedBar from '../ui/IngotHatchedBar';
 
 interface UtteranceInspectionPanelProps {
   analysis: AudioAnalysisResponse;
@@ -22,197 +17,172 @@ export const UtteranceInspectionPanel: React.FC<UtteranceInspectionPanelProps> =
   onPlayInterval,
 }) => {
   const feat = analysis.acoustic_features || {};
-
-  const formatFeature = (val?: number | null, unit: string = ''): string => {
-    if (val === undefined || val === null || isNaN(val)) {
-      return 'Unavailable';
-    }
-    return `${val.toFixed(2)}${unit ? ' ' + unit : ''}`;
-  };
+  const fmt = (val?: number | null, unit = '') =>
+    typeof val === 'number' && !isNaN(val) ? `${val.toFixed(2)}${unit ? ` ${unit}` : ''}` : '—';
+  const norm = (val: number | undefined | null, max: number) =>
+    typeof val === 'number' && !isNaN(val) ? Math.min(100, (val / max) * 100) : 0;
 
   const isElevated = analysis.classification?.includes('Elevated');
   const isBorderline = analysis.classification?.includes('Borderline');
 
   return (
-    <div className="bg-white rounded-xl border border-[#E3E9F1] shadow-xs divide-y divide-[#EDF0F4] h-full flex flex-col justify-between">
-      {/* 1. Recording Identity & Inspected Interval Section */}
+    <div className="ingot-card divide-y divide-[#ECF2F8] h-full flex flex-col overflow-hidden">
+      {/* Header + Key Score */}
       <div className="p-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            Acoustic Inspection
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-display text-[13.5px] font-bold text-[#1E293B]">
+            Acoustic Metrics
           </span>
           {analysis.classification && (
             <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10.5px] font-semibold ${
+              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap shrink-0 ${
                 isElevated
-                  ? 'bg-[#FEF2F2] text-[#C94E57] border border-[#FCA5A5]'
+                  ? 'bg-[#FDF2F4] text-[#A63646] border-[#F0CDD3]'
                   : isBorderline
-                  ? 'bg-[#FFFBEB] text-[#C58A36] border border-[#FCD34D]'
-                  : 'bg-[#ECFDF5] text-[#25856C] border border-[#A7F3D0]'
+                  ? 'bg-[#EDF6FE] text-[#1665BA] border-[#C6E2FC]'
+                  : 'bg-[#EBF7F2] text-[#127C5E] border-[#C4E7D9]'
               }`}
             >
-              {isElevated ? <AlertTriangle size={10} /> : <CheckCircle2 size={10} />}
-              <span>{analysis.classification}</span>
+              {isElevated ? 'Elevated' : isBorderline ? 'Monitor' : 'Low Risk'}
             </span>
           )}
         </div>
 
-        {/* Recording File Details */}
-        <div className="bg-[#F7F9FC] border border-[#E3E9F1] rounded-lg p-3 space-y-1.5 text-xs">
-          <div className="flex items-center gap-2">
-            <FileAudio size={14} className="text-[#5145E8] shrink-0" />
-            <span className="font-semibold text-slate-800 truncate" title={analysis.original_filename}>
+        <div className="bg-[#F4F9FE] border border-[#E2ECF6] rounded-[11px] p-3 space-y-2">
+          <div className="flex items-center gap-1.5 text-[11.5px] text-[#334155]">
+            <FileAudio size={13} className="text-[#1E7AD8] shrink-0" />
+            <span className="font-semibold truncate" title={analysis.original_filename}>
               {analysis.original_filename}
             </span>
           </div>
-
-          <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-[11px] text-slate-600">
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Duration</span>
-              <strong className="text-slate-800">{analysis.duration.toFixed(2)}s</strong>
-            </div>
-
-            <div>
-              <span className="text-slate-400 block text-[10px] uppercase">Prediction</span>
-              <strong className="text-[#172235]">
-                {analysis.prediction_score !== undefined && analysis.prediction_score !== null
-                  ? `${analysis.prediction_score.toFixed(1)}%`
-                  : 'Pending'}
-              </strong>
-            </div>
+          <div className="flex items-baseline justify-between">
+            <span className="font-display text-[22px] font-extrabold text-[#1E293B] tabular-nums leading-none">
+              {typeof analysis.prediction_score === 'number'
+                ? `${analysis.prediction_score.toFixed(1)}%`
+                : '—'}
+            </span>
+            <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+              {analysis.duration.toFixed(2)}s
+            </span>
           </div>
-        </div>
-
-        {/* Active Inspection Interval (Synchronized with chart zoom/selection) */}
-        <div className="pt-1">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
-            Inspected Time Range
-          </span>
-
-          {selectedInterval ? (
-            <div className="bg-[#EEF0FF]/60 border border-[#D5DDE8] rounded-lg p-3 space-y-2">
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-600">Selected Interval:</span>
-                <span className="font-mono font-bold text-[#5145E8]">
-                  {selectedInterval[0].toFixed(2)}s – {selectedInterval[1].toFixed(2)}s
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center text-[11px] text-slate-500">
-                <span>Window Duration:</span>
-                <span className="font-mono font-medium text-slate-800">
-                  {(selectedInterval[1] - selectedInterval[0]).toFixed(2)}s
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 pt-1">
-                {onPlayInterval && (
-                  <button
-                    type="button"
-                    onClick={onPlayInterval}
-                    className="flex-1 inline-flex items-center justify-center gap-1 py-1 px-2 rounded-md text-xs font-semibold bg-[#5145E8] text-white hover:bg-[#4335CE] transition"
-                  >
-                    <Play size={11} className="fill-white" />
-                    <span>Play Interval</span>
-                  </button>
-                )}
-                {onClearInterval && (
-                  <button
-                    type="button"
-                    onClick={onClearInterval}
-                    className="inline-flex items-center justify-center gap-1 py-1 px-2 rounded-md text-xs font-semibold bg-white border border-[#E3E9F1] text-slate-600 hover:bg-slate-50 transition"
-                  >
-                    <RotateCcw size={11} />
-                    <span>Clear</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="bg-[#F7F9FC] border border-[#E3E9F1] rounded-lg p-2.5 text-xs text-slate-500 leading-relaxed">
-              <span className="font-semibold text-slate-700 block mb-0.5">Full Recording (0.00s – {analysis.duration.toFixed(2)}s)</span>
-              Drag across the waveform to inspect a specific syllable or token window.
-            </div>
+          {typeof analysis.prediction_score === 'number' && (
+            <IngotHatchedBar
+              percentage={analysis.prediction_score}
+              tone={isElevated ? 'rose' : isBorderline ? 'cerulean' : 'mint'}
+              height={7}
+              showThumb={false}
+            />
           )}
         </div>
+
+        {/* Active Range Chip */}
+        {selectedInterval ? (
+          <div className="bg-[#EDF6FE] border border-[#CBE4FC] rounded-[10px] p-2.5 flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-mono font-semibold text-[#1665BA] tabular-nums">
+              {selectedInterval[0].toFixed(2)}–{selectedInterval[1].toFixed(2)}s
+            </span>
+            <div className="flex items-center gap-1">
+              {onPlayInterval && (
+                <button
+                  type="button"
+                  onClick={onPlayInterval}
+                  className="w-6 h-6 rounded-md bg-[#1E7AD8] text-white flex items-center justify-center cursor-pointer"
+                  aria-label="Play interval"
+                >
+                  <Play size={10} className="fill-white" />
+                </button>
+              )}
+              {onClearInterval && (
+                <button
+                  type="button"
+                  onClick={onClearInterval}
+                  className="w-6 h-6 rounded-md bg-white border border-[#CBE4FC] text-[#1E7AD8] flex items-center justify-center cursor-pointer"
+                  aria-label="Clear interval"
+                >
+                  <RotateCcw size={10} />
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="text-[11px] text-[#8B9BB2] font-medium tabular-nums">
+            Range: 0.00s – {analysis.duration.toFixed(2)}s (full take)
+          </div>
+        )}
       </div>
 
-      {/* 2. Acoustic Feature Inspection (openSMILE eGeMAPSv02) */}
-      <div className="p-4 space-y-3.5 flex-1 overflow-y-auto">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            openSMILE eGeMAPSv02 Functionals
+      {/* openSMILE eGeMAPSv02 — Clean Minimal Groups */}
+      <div className="p-4 space-y-4 flex-1 overflow-y-auto">
+        <div className="space-y-2.5">
+          <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B9BB2] block">
+            Pitch (F0)
           </span>
-          <span className="text-[10px] font-mono text-slate-400">88 features</span>
+          <IngotHatchedBar
+            label="Mean F0"
+            valueLabel={fmt(feat.f0_mean_hz, 'Hz')}
+            percentage={norm(feat.f0_mean_hz, 400)}
+            tone="cerulean"
+            height={7}
+            showThumb={false}
+          />
+          <IngotHatchedBar
+            label="F0 SD"
+            valueLabel={fmt(feat.f0_sd_hz, 'Hz')}
+            percentage={norm(feat.f0_sd_hz, 120)}
+            tone="sky"
+            height={7}
+            showThumb={false}
+          />
         </div>
 
-        {/* Group A: Fundamental Frequency (Pitch) */}
-        <div className="space-y-1.5">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block">
-            Pitch Dynamics (F0)
+        <div className="space-y-2.5">
+          <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B9BB2] block">
+            Voice Quality
           </span>
-          <div className="bg-[#F7F9FC] rounded-lg p-2.5 border border-[#E3E9F1] space-y-1.5 text-xs">
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">Mean F0:</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.f0_mean_hz, 'Hz')}
+          <div className="grid grid-cols-2 gap-2">
+            <div className="bg-[#F4F9FE] border border-[#E2ECF6] rounded-[9px] px-2.5 py-2">
+              <span className="text-[10px] text-[#8B9BB2] block">Jitter</span>
+              <span className="font-mono text-[12px] font-bold text-[#1E293B] tabular-nums">
+                {fmt(feat.jitter_pct, '%')}
               </span>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">F0 Std Dev:</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.f0_sd_hz, 'Hz')}
+            <div className="bg-[#F4F9FE] border border-[#E2ECF6] rounded-[9px] px-2.5 py-2">
+              <span className="text-[10px] text-[#8B9BB2] block">Shimmer</span>
+              <span className="font-mono text-[12px] font-bold text-[#1E293B] tabular-nums">
+                {fmt(feat.shimmer_db, 'dB')}
               </span>
             </div>
           </div>
+          <IngotHatchedBar
+            label="HNR"
+            valueLabel={fmt(feat.hnr_db, 'dB')}
+            percentage={norm(feat.hnr_db, 25)}
+            tone="navy"
+            height={7}
+            showThumb={false}
+          />
         </div>
 
-        {/* Group B: Voice Quality & Perturbation */}
-        <div className="space-y-1.5">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block">
-            Voice Quality & Stability
+        <div className="space-y-2.5">
+          <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#8B9BB2] block">
+            Vowel Formants
           </span>
-          <div className="bg-[#F7F9FC] rounded-lg p-2.5 border border-[#E3E9F1] space-y-1.5 text-xs">
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">Jitter (local):</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.jitter_pct, '%')}
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">Shimmer (local):</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.shimmer_db, 'dB')}
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">Harmonics-to-Noise (HNR):</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.hnr_db, 'dB')}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Group C: Resonance & Articulation (Formants) */}
-        <div className="space-y-1.5">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 block">
-            Formant Frequencies (Vowels)
-          </span>
-          <div className="bg-[#F7F9FC] rounded-lg p-2.5 border border-[#E3E9F1] space-y-1.5 text-xs">
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">First Formant (F1 Mean):</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.f1_mean_hz, 'Hz')}
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-slate-600">Second Formant (F2 Mean):</span>
-              <span className="font-mono font-bold text-slate-900">
-                {formatFeature(feat.f2_mean_hz, 'Hz')}
-              </span>
-            </div>
-          </div>
+          <IngotHatchedBar
+            label="F1 Mean"
+            valueLabel={fmt(feat.f1_mean_hz, 'Hz')}
+            percentage={norm(feat.f1_mean_hz, 1200)}
+            tone="cerulean"
+            height={7}
+            showThumb={false}
+          />
+          <IngotHatchedBar
+            label="F2 Mean"
+            valueLabel={fmt(feat.f2_mean_hz, 'Hz')}
+            percentage={norm(feat.f2_mean_hz, 3000)}
+            tone="sky"
+            height={7}
+            showThumb={false}
+          />
         </div>
       </div>
     </div>

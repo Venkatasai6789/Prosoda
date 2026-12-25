@@ -23,7 +23,7 @@ export const FormInput: React.FC<FormInputProps> = ({
   return (
     <div className="form-field">
       <label htmlFor={inputId}>
-        {label} {required && <span className="text-[#5545E8]">*</span>}
+        {label} {required && <span className="text-[#1E293B]">*</span>}
       </label>
       <input
         id={inputId}

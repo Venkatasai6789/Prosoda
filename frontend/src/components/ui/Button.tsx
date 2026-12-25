@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  variant?: 'primary' | 'accent' | 'secondary' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   icon?: React.ReactNode;
   children: React.ReactNode;
@@ -17,24 +17,26 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const getVariantClass = () => {
     switch (variant) {
+      case 'accent':
+        return 'btn-prosoda-accent';
       case 'secondary':
-        return 'secondary-button';
+        return 'btn-prosoda-secondary';
       case 'outline':
-        return 'border border-slate-300 text-slate-700 hover:bg-slate-50';
+        return 'inline-flex items-center justify-center gap-1.5 rounded-[9px] border border-[#CDD9E8] bg-white text-[#1E293B] font-semibold hover:bg-[#F4F8FD] transition-colors cursor-pointer';
       case 'ghost':
-        return 'bg-transparent text-slate-600 hover:bg-slate-100';
+        return 'inline-flex items-center justify-center gap-1.5 rounded-[9px] bg-transparent text-[#5C6F91] font-medium hover:text-[#1E293B] hover:bg-[#F4F8FD] transition-colors cursor-pointer';
       case 'primary':
       default:
-        return 'primary-button';
+        return 'btn-prosoda-primary';
     }
   };
 
   const getSizeClass = () => {
     switch (size) {
       case 'sm':
-        return 'text-xs py-1.5 px-3';
+        return 'text-[11.5px] h-8 px-3';
       case 'lg':
-        return 'text-sm py-2.5 px-6';
+        return 'text-[13.5px] h-11 px-6';
       case 'md':
       default:
         return '';

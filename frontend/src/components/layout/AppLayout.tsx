@@ -4,13 +4,13 @@ import TopNavigation from './TopNavigation';
 
 export const AppLayout: React.FC = () => {
   return (
-    <div className="app-canvas selection:bg-indigo-100 selection:text-indigo-900">
-      {/* Central Pristine White Clinical Workspace */}
+    <div className="app-canvas selection:bg-[#D2EBF9] selection:text-[#1E293B]">
+      {/* Central Crisp White Ingot Workspace on Mind Bridge Ice-Blue Canvas */}
       <div className="workspace-surface">
-        {/* Top Header Navigation */}
+        {/* Horizontal Top Pill Navigation */}
         <TopNavigation />
 
-        {/* Main Routed Dashboard Content */}
+        {/* Main Routed Workspace Content */}
         <div className="dashboard-content">
           <Outlet />
         </div>

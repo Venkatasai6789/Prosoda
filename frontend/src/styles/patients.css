@@ -1,4 +1,4 @@
-/* Aprixia Clinical Patients Directory Styles */
+/* Prosoda Clinical Patients Directory Styles */
 
 .patients-page {
   width: 100%;
@@ -105,15 +105,15 @@
 }
 
 .patients-metric-toddler .patients-metric-icon {
-  color: #55A7D5;
+  color: #40A6EA;
 }
 
 .patients-metric-early .patients-metric-icon {
-  color: #25856C;
+  color: #167A5F;
 }
 
 .patients-metric-school .patients-metric-icon {
-  color: #C58A36;
+  color: #1E4E8C;
 }
 
 .patients-summary-divider {
@@ -173,7 +173,7 @@
 .view-mode-toggle {
   display: inline-flex;
   align-items: center;
-  background-color: #F1F4F9;
+  background-color: #F4F8FD;
   padding: 3px;
   border-radius: 9px;
   border: 1px solid #E2E8F0;
@@ -245,7 +245,7 @@
 
 .patients-search-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(85, 69, 232, 0.08);
+  box-shadow: 0 0 0 3px rgba(46, 150, 232, 0.08);
 }
 
 .patients-search-input::placeholder {
@@ -319,8 +319,8 @@
   height: 40px;
   padding: 0 14px;
   border: 1px solid #FCD4D4;
-  background-color: #FFF5F5;
-  color: #C84D4D;
+  background-color: #FBF1F3;
+  color: #9E3342;
   border-radius: var(--radius-small);
   font-size: 12px;
   font-weight: 600;
@@ -332,7 +332,7 @@
 }
 
 .patients-btn-clear-filters:hover {
-  background-color: #FDECEC;
+  background-color: #FBF1F3;
 }
 
 /* 5. Patient Table View */
@@ -449,8 +449,8 @@
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  background-color: #F1F4F9;
-  border: 1px solid #DCE3EE;
+  background-color: #F4F8FD;
+  border: 1px solid #DCE7F3;
   border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11.5px;
@@ -485,20 +485,20 @@
 
 .pill-toddler {
   background-color: #EFF6FF;
-  color: #1D4ED8;
+  color: #1A6DB8;
   border: 1px solid #BFDBFE;
 }
 
 .pill-early {
-  background-color: #ECFDF5;
-  color: #047857;
-  border: 1px solid #A7F3D0;
+  background-color: #ECF5E4;
+  color: #167A5F;
+  border: 1px solid #C9E4C5;
 }
 
 .pill-school {
-  background-color: #FFFBEB;
-  color: #B45309;
-  border: 1px solid #FDE68A;
+  background-color: #E7F3FD;
+  color: #1E4E8C;
+  border: 1px solid #BFE0FA;
 }
 
 /* Baseline Status Indicator */
@@ -508,9 +508,9 @@
   gap: 5px;
   padding: 3px 9px;
   border-radius: 999px;
-  background-color: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  color: #15803D;
+  background-color: #ECF5E4;
+  border: 1px solid #C9E4C5;
+  color: #167A5F;
   font-size: 11px;
   font-weight: 600;
 }
@@ -539,20 +539,20 @@
   border-radius: 7px;
   font-size: 11.5px;
   font-weight: 600;
-  background-color: #EEF0FF;
-  color: #5145E8;
-  border: 1px solid #D5DAFC;
+  background-color: #EBF5FE;
+  color: #1E293B;
+  border: 1px solid #C6E2FA;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .btn-start-assessment-sm:hover {
-  background-color: #5145E8;
+  background-color: #1E7AD8;
   color: #FFFFFF;
-  border-color: #5145E8;
+  border-color: #1E293B;
   transform: translateY(-0.5px);
-  box-shadow: 0 2px 6px rgba(81, 69, 232, 0.25);
+  box-shadow: 0 2px 6px rgba(46, 150, 232, 0.25);
 }
 
 .btn-patient-quickview {
@@ -673,7 +673,7 @@
 
 .btn-card-start-assessment:hover {
   background-color: var(--primary-hover);
-  box-shadow: 0 2px 8px rgba(81, 69, 232, 0.28);
+  box-shadow: 0 2px 8px rgba(46, 150, 232, 0.28);
 }
 
 .btn-card-view-details {
@@ -793,8 +793,8 @@
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
-  background-color: #ECFDF5;
-  color: #047857;
+  background-color: #ECF5E4;
+  color: #167A5F;
 }
 
 .patient-modal-footer {

@@ -25,7 +25,7 @@ export const FormTextarea: React.FC<FormTextareaProps> = ({
   return (
     <div className="form-field textarea-field">
       <label htmlFor={textareaId}>
-        {label} {required && <span className="text-[#5545E8]">*</span>}
+        {label} {required && <span className="text-[#1E293B]">*</span>}
       </label>
       <div className="textarea-container">
         <textarea

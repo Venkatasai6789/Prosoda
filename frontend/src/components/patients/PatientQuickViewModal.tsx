@@ -127,17 +127,17 @@ export const PatientQuickViewModal: React.FC<PatientQuickViewModalProps> = ({
             <h3 className="patient-modal-section-title">Motor-Speech Evaluation Protocol</h3>
             <div className="protocol-task-list">
               <div className="protocol-task-item">
-                <Mic size={15} className="text-indigo-600 flex-shrink-0" />
+                <Mic size={15} className="text-sky-600 flex-shrink-0" />
                 <span>Diadochokinetic (DDK) Syllable Repetitions (/pa-ta-ka/)</span>
                 <span className="protocol-badge-ready">Ready</span>
               </div>
               <div className="protocol-task-item">
-                <Mic size={15} className="text-indigo-600 flex-shrink-0" />
+                <Mic size={15} className="text-sky-600 flex-shrink-0" />
                 <span>Sustained Vowel Phonation & Formant Stability (/a/, /i/)</span>
                 <span className="protocol-badge-ready">Ready</span>
               </div>
               <div className="protocol-task-item">
-                <Mic size={15} className="text-indigo-600 flex-shrink-0" />
+                <Mic size={15} className="text-sky-600 flex-shrink-0" />
                 <span>Polysyllabic Words & Stress Inconsistency Analysis</span>
                 <span className="protocol-badge-ready">Ready</span>
               </div>
@@ -161,7 +161,7 @@ export const PatientQuickViewModal: React.FC<PatientQuickViewModalProps> = ({
               onClose();
               onStartAssessment(patient);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5145E8] hover:bg-[#4335CE] text-white text-xs font-bold transition shadow-xs"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E7AD8] hover:bg-[#1665BA] text-white text-xs font-bold transition shadow-xs"
           >
             <UserCheck size={14} strokeWidth={2.4} />
             <span>Launch New Assessment</span>

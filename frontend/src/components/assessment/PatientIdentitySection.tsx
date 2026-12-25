@@ -69,7 +69,7 @@ export const PatientIdentitySection: React.FC<PatientIdentitySectionProps> = ({
         {/* Child Full Name */}
         <div className="form-field">
           <label htmlFor="child-name" className="field-label">
-            Child Name <span className="text-indigo-600">*</span>
+            Child Name <span className="text-sky-600">*</span>
           </label>
           <input
             id="child-name"
@@ -97,7 +97,7 @@ export const PatientIdentitySection: React.FC<PatientIdentitySectionProps> = ({
         {/* Age at Assessment - Unified Connected Input Group */}
         <div className="form-field col-span-full">
           <label className="field-label">
-            Age at Assessment <span className="text-indigo-600">*</span>
+            Age at Assessment <span className="text-sky-600">*</span>
           </label>
 
           <div className="age-group-container">
@@ -155,7 +155,7 @@ export const PatientIdentitySection: React.FC<PatientIdentitySectionProps> = ({
           {/* Model population compatibility notice */}
           {isOutsideNormativeAge && (
             <div className="age-population-warning" role="note">
-              <Info size={14} className="text-amber-600 shrink-0 mt-0.5" />
+              <Info size={14} className="text-sky-600 shrink-0 mt-0.5" />
               <span>
                 <strong>Clinical Note:</strong> Pediatric CAS normative acoustic baselines are calibrated primarily for ages 3y 0m – 12y 0m.
               </span>
