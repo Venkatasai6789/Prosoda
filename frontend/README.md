@@ -1,6 +1,6 @@
-# Aprixia — Clinical Overview Frontend
+# Prosoda — Clinical Overview Frontend
 
-A pixel-accurate, production-quality React + TypeScript clinical overview dashboard for the **Aprixia** Childhood Apraxia of Speech (CAS) AI Screening & Acoustic Analysis platform.
+A production-quality React + TypeScript clinical web application for the **Prosoda** Pediatric Speech Screening & Acoustic Analysis platform.
 
 ---
 

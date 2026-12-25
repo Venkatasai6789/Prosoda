@@ -341,7 +341,7 @@ Cross-corpus transfer: `UPX → UX2020` (`AUC 0.9998`), `UX2020 → UPX` (`AUC 0
 ## Repository Structure
 
 ```text
-Apraxia/
+Prosoda/
 ├── hardware/                                      # Embedded hardware firmware & acquisition setup
 │   └── esp32_voice_recorder/
 │       └── esp32_voice_recorder.ino              # Complete ESP32 I2S + OLED + LittleFS + REST API firmware
@@ -481,8 +481,8 @@ The ESP32 firmware natively serves these endpoints over Wi-Fi SoftAP (with full 
 Clone the main Prosoda repository (the frontend, backend, firmware, and trained classifier artifacts are included in this repository):
 
 ```powershell
-git clone https://github.com/Venkatasai6789/Apraxia.git
-cd Apraxia
+git clone https://github.com/Venkatasai6789/Prosoda.git
+cd Prosoda
 ```
 
 The trained classifier, scaler, feature-column list, and pediatric reference baselines are stored in `ml-child-speech-disorder-classification/` as `.joblib` files. The HuBERT backbone (`facebook/hubert-base-ls960`) is downloaded by Hugging Face the first time the ML engine starts; internet access is required for that initial download. Once cached, inference can run offline. The original research corpus and clinical audio are not part of the clone; they are not needed to start the clinical web application.
@@ -499,7 +499,7 @@ The trained classifier, scaler, feature-column list, and pediatric reference bas
 
 ### Step 1: Python Virtual Environment & ML Setup
 
-From the repository root (`Apraxia/`):
+From the repository root (`Prosoda/`):
 
 ```powershell
 # Create virtual environment
